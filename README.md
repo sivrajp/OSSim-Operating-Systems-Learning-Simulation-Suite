@@ -167,6 +167,8 @@ In addition to the 18 core domain suites, the release candidate validates 7 expl
 6. **Cache Lifecycle & Version Upgrade:** Publishing an updated cache version (`ossim-pwa-v1.3.0`) activates via `skipWaiting()` and purges obsolete versions.
 7. **Origin-Level Cache Namespace Isolation:** Confirms that cache deletion exclusively purges caches matching the `ossim-pwa-` prefix, safeguarding unrelated applications hosted on the same domain/origin.
 
+8. **Independent Model-Level Regression Suite (`test_independent_audit_regression.mjs`):** 10/10 targeted edge-case checks (`OS-01` through `OS-13`) verifying MMU read-only protection faults, masked IRQ retention, idle CPU wakeup, trap register restoration, MLFQ higher-queue preemption, two-step Dining Philosophers deadlock/prevention, Producer-Consumer auto-wakeup, Banker's negative request rejection, process reparenting/reaping validation, async disk-write dirty bit clearing, and 100/100 Test Centre question completeness.
+
 ---
 
 ## 🏛️ Academic Foundation & Authorship

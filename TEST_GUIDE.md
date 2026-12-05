@@ -790,6 +790,27 @@ To establish rigorous real-world installability and offline resilience, OSSim ma
 
 ---
 
+### 4.5 Independent Functional Audit & Edge-Case Remediation (OS-01 through OS-13)
+
+Following an independent Node.js model-level functional audit of the packed distribution, all 13 identified edge-case defects and pedagogical fidelity refinements (`OS-01` through `OS-13`, plus cleanup of the unused `Priority_NonPreemptive` scheduler entry) were remediated and verified via `ossim_suite/tests/test_independent_audit_regression.mjs` (**10 / 10 Passed, 100.0%**):
+
+| Audit ID | Subsystem | Remediated Behavior & Invariant | Regression Status |
+| :--- | :--- | :--- | :---: |
+| **OS-01** | `VirtualMMU.translate()` | Enforces `pte.readOnly` write protection before translation; emits `mmu_protection_fault` and preserves `dirty = false`. | **PASS** |
+| **OS-02** | `VirtualBus.peekInterrupt()` / `VirtualCPU.step()` | Peeks pending IRQs without dequeuing when `IF = 0`; preserves masked interrupts until `IF = 1`. | **PASS** |
+| **OS-03** | `VirtualCPU.handleInterrupt()` / `iret()` | Clears `isIdle` on accepted IRQ so ISR execution is sustained across steps; restores prior idle state on `iret()`. | **PASS** |
+| **OS-04** | `VirtualCPU.executeTrap()` / `iret()` | Saves and restores full user context (`PC`, `SP`, `CPL`, `FLAGS`, `R0–R3`) across software trap returns. | **PASS** |
+| **OS-05** | `CPUScheduler.scheduleMLFQ()` | Preempts lower-queue (`Q1`/`Q2`) processes immediately when a higher-priority (`Q0`/`Q1`) process arrives, and removes stale `Priority_NonPreemptive` key. | **PASS** |
+| **OS-06** | `SyncManager.philosopherPickChopsticks()` | Models two-step chopstick acquisition so symmetric mode reproduces circular-wait deadlock while asymmetric ordering prevents it. | **PASS** |
+| **OS-07** | `DeadlockManager.evaluateRequest()` | Validates process index, vector length, integer types, and non-negative counts (plus `min="0"` HTML inputs). | **PASS** |
+| **OS-08** | `ProcessManager.terminate()` / `waitAndReap()` | Reparents descendants to PID 1 before reaping, wakes `WAITING_FOR_CHILD` parents, and enforces `child.ppid === parentPid` in `waitAndReap()`. | **PASS** |
+| **OS-09** | `OSSimDoc.saveDocument()` | Retains Frame #16 `dirty = true` while disk I/O is pending; clears dirty state only upon `disk_write_complete` (retains dirty on `disk_write_failed`). | **PASS** |
+| **OS-10** | `ChallengePoolData` (Test Centre) | Populates all 3 missing titles (Q6, Q12, Q17) and all 19 missing step-by-step derivations (Q37–Q55); 100/100 records verified complete. | **PASS** |
+| **OS-11** | `SyncManager` Producer-Consumer | Automatically wakes blocked producers (`producersWaiting`) on consume and blocked consumers (`consumersWaiting`) on produce. | **PASS** |
+| **OS-12** | `SpoolerBackup` / `ProcessWorkbenchView` | Replaces random race-condition count with deterministic simulated interleaved RMW loop; labels IPC and single/multi threading panels as illustrative pedagogical models. | **PASS** |
+| **OS-13** | `MatrixCompiler` / `OSSimTune` | Reports actual elapsed execution seconds in `MatrixCompiler` and labels `MatrixCompiler` / `OSSimTune` as simulated compute-workload and visualized DMA/DAC engines. | **PASS** |
+
+---
 
 ## 🔬 5. Layered Verification Framework: The OSSim Verification Pyramid
 
