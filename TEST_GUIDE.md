@@ -716,11 +716,13 @@ $$\mathbf{1\text{ Master Battery}} \quad\longrightarrow\quad \mathbf{18\text{ Au
 | **Suites Executed** | **18 / 18 Continuous Integration Suites** |
 | **Canonical Baseline Assertions** | **749 / 749 Passed (0 Failed, 0 Skipped, 100.0% Pass Rate)** |
 | **Extended Permutation Sweep** | **810 / 810 Passed (0 Failed, 0 Skipped, 100.0% Pass Rate)** |
-| **Release Consistency Audit** | **68 / 68 Passed (0 Failed, 0 Skipped, 100.0% Pass Rate)** |
-| **Total Automated System Checks** | **878 / 878 Passed (100.0% Pass Rate)** |
+| **Release Consistency Audit** | **100 / 100 Passed (`verify_release_consistency.py`, 100.0% Pass Rate)** |
+| **Node.js Algorithmic & Audit Regression** | **29 / 29 Passed (`test_algorithms.mjs` 19 + `test_independent_audit_regression.mjs` 10)** |
+| **Browser E2E & Live HTTP PWA Acceptance** | **13 / 13 Passed (`test_browser_acceptance_and_pwa.py`, 100.0% Pass Rate)** |
+| **Total Automated System Checks** | **952 / 952 Passed (810 CI + 100 Consistency + 29 Node + 13 Browser/PWA)** |
 | **Automated Execution Cadence** | Nightly Regression at 00:00 UTC & on every push to `main` |
 
-> **Provenance & CI Lineage Note:** Commit [`a7d2130`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/a7d2130) represents the formal automated continuous integration run across all 18 headless test suites (749 baseline atomic assertions + 61 extended combinatorial checks). Subsequent commits culminating in [`fcc0b65`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/fcc0b65) incorporate PWA service worker isolation hardening, responsive mobile ergonomics, empirical multi-device audit records, and terminology consistency checks validated via the local release consistency harness (`verify_release_consistency.py` passing 100/100 checks).
+> **Provenance & CI Lineage Note:** Commit [`a7d2130`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/a7d2130) represents the formal automated continuous integration run across all 18 headless test suites (749 baseline atomic assertions + 61 extended combinatorial checks). Subsequent commits culminating in [`fcc0b65`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/fcc0b65) incorporate PWA service worker isolation hardening, responsive mobile ergonomics, empirical multi-device audit records, and terminology consistency checks validated via `verify_release_consistency.py` (100/100), `test_independent_audit_regression.mjs` (10/10), `test_algorithms.mjs` (19/19), and `test_browser_acceptance_and_pwa.py` (13/13).
 
 ---
 
