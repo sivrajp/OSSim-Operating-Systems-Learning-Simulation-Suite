@@ -357,6 +357,20 @@
                 <!-- ========================================================= -->
                 <!-- BEGINNER QUICK-START: RECOMMENDED LEARNING PATHWAY        -->
                 <!-- ========================================================= -->
+                <!-- Home Sub-Tabs Navigation Bar -->
+                <div class="home-subtabs-bar" id="home-subtabs-bar" role="tablist" aria-label="Home Hub Sections">
+                    <button type="button" class="home-subtab-btn active" data-hometab="overview" role="tab" aria-selected="true">
+                        🚀 Quick-Start &amp; 7 Environments
+                    </button>
+                    <button type="button" class="home-subtab-btn" data-hometab="architecture" role="tab" aria-selected="false">
+                        📐 Architecture, Pillars &amp; Pipelines
+                    </button>
+                    <button type="button" class="home-subtab-btn" data-hometab="guides" role="tab" aria-selected="false">
+                        📚 Guides &amp; Academic Syllabus
+                    </button>
+                </div>
+
+                <div class="home-subtab-panel active" id="home-panel-overview">
                 <div class="home-quickstart-section">
                     <div class="quickstart-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
                         <div>
@@ -618,80 +632,10 @@
                 <!-- ========================================================= -->
                 <!-- OFFICIAL GUIDES & VERIFICATION MANUALS STRIP             -->
                 <!-- ========================================================= -->
-                <div class="home-docs-section">
-                    <div class="section-heading" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
-                        <div>
-                            <h2>📚 Official Guides &amp; Verification Manuals</h2>
-                            <p>Read the comprehensive course documentation, lab manuals, and exhaustive test audits directly in your browser:</p>
-                        </div>
-                        <div class="doc-badge-pill">
-                            <span>✨ In-Browser Interactive Reader • 100% Offline</span>
-                        </div>
-                    </div>
-                    <div class="home-docs-grid">
-                        <!-- Guide Card 1: User & Lab Manual -->
-                        <div class="home-doc-card card-doc-user" id="btn-open-user-guide" tabindex="0" role="button" title="Open Complete User &amp; Laboratory Instruction Manual">
-                            <div class="doc-card-top">
-                                <span class="doc-card-badge badge-blue">Operating Systems • Lab Manual</span>
-                                <span class="doc-format-tag">📖 Complete Guide</span>
-                            </div>
-                            <div class="doc-card-body">
-                                <h3 class="doc-card-title">1. Complete User &amp; Laboratory Manual</h3>
-                                <div class="doc-card-subtitle">Comprehensive Operating Systems Course Curriculum Guide</div>
-                                <p class="doc-card-desc">
-                                    Step-by-step documentation detailing system setup, Living OS Desktop hardware & I/O pipelines, 18 Classroom concepts with textbook analogies, multi-algorithm solvers in The Workshop, exam challenge problem sets, and OS Builder Quest milestone levels 0 to 5.
-                                </p>
-                            </div>
-                            <div class="doc-card-footer">
-                                <button class="doc-card-btn btn-user-guide">Open User &amp; Lab Manual ➔</button>
-                            </div>
-                        </div>
 
-                        <!-- Guide Card 2: Test & Validation Guide -->
-                        <div class="home-doc-card card-doc-test" id="btn-open-test-guide" tabindex="0" role="button" title="Open Test &amp; Validation Guide">
-                            <div class="doc-card-top">
-                                <span class="doc-card-badge badge-emerald">Quality Assurance • 749 Tests / 18 Suites</span>
-                                <span class="doc-format-tag">🧪 Verification Audit</span>
-                            </div>
-                            <div class="doc-card-body">
-                                <h3 class="doc-card-title">2. Test &amp; Validation Guide</h3>
-                                <div class="doc-card-subtitle">Domain-Invariant Verification &amp; Automated Testing Audit</div>
-                                <p class="doc-card-desc">
-                                    Exhaustive verification manual establishing formal domain invariants across CPU scheduling, memory management, synchronization, deadlock safety vectors, SeaBIOS/OpenSBI hardware consoles, and the complete 18-suite, 749-test automated continuous integration battery.
-                                </p>
-                            </div>
-                            <div class="doc-card-footer">
-                                <button class="doc-card-btn btn-test-guide">Open Test &amp; Validation Guide ➔</button>
-                            </div>
-                        </div>
-
-                        <!-- Guide Card 3: Step-by-Step Playbook -->
-                        <div class="home-doc-card card-doc-playbook" id="btn-open-playbook-guide" tabindex="0" role="button" title="Open Step-by-Step Learner Workflow Playbook">
-                            <div class="doc-card-top">
-                                <span class="doc-card-badge badge-amber">Hands-On Lab • 8 Rooms Action Protocol</span>
-                                <span class="doc-format-tag">⚡ Action Playbook</span>
-                            </div>
-                            <div class="doc-card-body">
-                                <h3 class="doc-card-title">3. Step-by-Step Learner Playbook</h3>
-                                <div class="doc-card-subtitle">Exhaustive Click-by-Click Action &amp; Observation Manual</div>
-                                <p class="doc-card-desc">
-                                    Granular 3-column action protocol (What to Click ➔ Where to Look / What Changes ➔ How to Understand What Happened) covering every interactive control, slider, button, and command macro across all 8 rooms (Landing Home + 7 specialized environments).
-                                </p>
-                            </div>
-                            <div class="doc-card-footer">
-                                <button class="doc-card-btn btn-playbook-guide">Open Step-by-Step Playbook ➔</button>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
-                <!-- Collapsible Architectural & Curriculum Deep-Dive Drawer (Keeps Home Clean) -->
-                <details class="home-deep-dive-drawer" id="home-deep-dive-drawer">
-                    <summary class="home-deep-dive-summary">
-                        <span>📐 <strong>Architectural Deep-Dive:</strong> 3 Pillars, 3 Simulation Levels &amp; x86/RISC-V Pipeline Reference</span>
-                        <span class="drawer-hint">Click to expand / collapse ▾</span>
-                    </summary>
-                    <div class="home-deep-dive-content">
+                <div class="home-subtab-panel" id="home-panel-architecture">
                 <!-- ========================================================= -->
                 <!-- WHAT MAKES OSSIM DIFFERENT: THE THREE PEDAGOGICAL PILLARS -->
                 <!-- ========================================================= -->
@@ -929,8 +873,75 @@
                 </div>
 
 
+                </div>
+
+                <div class="home-subtab-panel" id="home-panel-guides">
+                <div class="home-docs-section">
+                    <div class="section-heading" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
+                        <div>
+                            <h2>📚 Official Guides &amp; Verification Manuals</h2>
+                            <p>Read the comprehensive course documentation, lab manuals, and exhaustive test audits directly in your browser:</p>
+                        </div>
+                        <div class="doc-badge-pill">
+                            <span>✨ In-Browser Interactive Reader • 100% Offline</span>
+                        </div>
                     </div>
-                </details>
+                    <div class="home-docs-grid">
+                        <!-- Guide Card 1: User & Lab Manual -->
+                        <div class="home-doc-card card-doc-user" id="btn-open-user-guide" tabindex="0" role="button" title="Open Complete User &amp; Laboratory Instruction Manual">
+                            <div class="doc-card-top">
+                                <span class="doc-card-badge badge-blue">Operating Systems • Lab Manual</span>
+                                <span class="doc-format-tag">📖 Complete Guide</span>
+                            </div>
+                            <div class="doc-card-body">
+                                <h3 class="doc-card-title">1. Complete User &amp; Laboratory Manual</h3>
+                                <div class="doc-card-subtitle">Comprehensive Operating Systems Course Curriculum Guide</div>
+                                <p class="doc-card-desc">
+                                    Step-by-step documentation detailing system setup, Living OS Desktop hardware & I/O pipelines, 18 Classroom concepts with textbook analogies, multi-algorithm solvers in The Workshop, exam challenge problem sets, and OS Builder Quest milestone levels 0 to 5.
+                                </p>
+                            </div>
+                            <div class="doc-card-footer">
+                                <button class="doc-card-btn btn-user-guide">Open User &amp; Lab Manual ➔</button>
+                            </div>
+                        </div>
+
+                        <!-- Guide Card 2: Test & Validation Guide -->
+                        <div class="home-doc-card card-doc-test" id="btn-open-test-guide" tabindex="0" role="button" title="Open Test &amp; Validation Guide">
+                            <div class="doc-card-top">
+                                <span class="doc-card-badge badge-emerald">Quality Assurance • 749 Tests / 18 Suites</span>
+                                <span class="doc-format-tag">🧪 Verification Audit</span>
+                            </div>
+                            <div class="doc-card-body">
+                                <h3 class="doc-card-title">2. Test &amp; Validation Guide</h3>
+                                <div class="doc-card-subtitle">Domain-Invariant Verification &amp; Automated Testing Audit</div>
+                                <p class="doc-card-desc">
+                                    Exhaustive verification manual establishing formal domain invariants across CPU scheduling, memory management, synchronization, deadlock safety vectors, SeaBIOS/OpenSBI hardware consoles, and the complete 18-suite, 749-test automated continuous integration battery.
+                                </p>
+                            </div>
+                            <div class="doc-card-footer">
+                                <button class="doc-card-btn btn-test-guide">Open Test &amp; Validation Guide ➔</button>
+                            </div>
+                        </div>
+
+                        <!-- Guide Card 3: Step-by-Step Playbook -->
+                        <div class="home-doc-card card-doc-playbook" id="btn-open-playbook-guide" tabindex="0" role="button" title="Open Step-by-Step Learner Workflow Playbook">
+                            <div class="doc-card-top">
+                                <span class="doc-card-badge badge-amber">Hands-On Lab • 8 Rooms Action Protocol</span>
+                                <span class="doc-format-tag">⚡ Action Playbook</span>
+                            </div>
+                            <div class="doc-card-body">
+                                <h3 class="doc-card-title">3. Step-by-Step Learner Playbook</h3>
+                                <div class="doc-card-subtitle">Exhaustive Click-by-Click Action &amp; Observation Manual</div>
+                                <p class="doc-card-desc">
+                                    Granular 3-column action protocol (What to Click ➔ Where to Look / What Changes ➔ How to Understand What Happened) covering every interactive control, slider, button, and command macro across all 8 rooms (Landing Home + 7 specialized environments).
+                                </p>
+                            </div>
+                            <div class="doc-card-footer">
+                                <button class="doc-card-btn btn-playbook-guide">Open Step-by-Step Playbook ➔</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Academic Syllabus Mapping Strip -->
                 <div class="home-syllabus-strip">
@@ -955,6 +966,9 @@
                             <p>Hypervisors vs OS Containers, Linux Namespaces (PID, Mount, Net), Control Groups (cgroups v2), CFS Bandwidth Throttling, and Solid-State NVMe SSD / FTL Mechanics.</p>
                         </div>
                     </div>
+                </div>
+
+
                 </div>
 
                 <!-- Project Credits & Authorship Section -->
