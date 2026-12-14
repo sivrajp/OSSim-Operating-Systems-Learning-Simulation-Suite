@@ -4543,34 +4543,3 @@ footer.app-global-footer span {
     display: block;
 }
 
-.btn-header-zen {
-    background: rgba(30, 41, 59, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    color: #CBD5E0;
-    padding: 0.35rem 0.65rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    transition: all 0.2s ease;
-}
-
-.btn-header-zen:hover,
-body.zen-focus-mode .btn-header-zen {
-    border-color: #38BDF8;
-    color: #38BDF8;
-    background: rgba(56, 189, 248, 0.12);
-}
-
-body.zen-focus-mode .header-bottom-bar {
-    display: none !important;
-}
-
-body.zen-focus-mode .header-top-bar {
-    padding-top: 0.25rem !important;
-    padding-bottom: 0.25rem !important;
-}
-
