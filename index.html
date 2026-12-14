@@ -16,10 +16,9 @@
     <script>
     (function() {
         function checkMobile() {
-            var isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse) and (max-width: 1280px)').matches;
+            var isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
             var isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-            var vw = window.innerWidth || document.documentElement.clientWidth || (screen ? screen.width : 0);
-            var isNarrow = vw > 0 && vw <= 1024;
+            var isNarrow = (window.innerWidth <= 1024) || (screen && screen.width <= 1024);
             if (isCoarse || isMobileUA || isNarrow) {
                 document.documentElement.classList.add('mobile-layout');
             } else {
@@ -27,14 +26,13 @@
             }
         }
         checkMobile();
-        window.addEventListener('DOMContentLoaded', checkMobile);
         window.addEventListener('resize', checkMobile);
         window.addEventListener('orientationchange', checkMobile);
     })();
     </script>
     <style>
         /* Immediate Critical Mobile Layout - Eliminates desktop zoom-out & enforces readable size */
-        @media (max-width: 1024px), ((pointer: coarse) and (max-width: 1280px)) {
+        @media (max-width: 1024px), (pointer: coarse) {
             html, body {
                 width: 100% !important;
                 max-width: 100vw !important;
@@ -356,18 +354,247 @@
                 <!-- ========================================================= -->
                 <!-- Home Sub-Tabs Navigation Bar -->
                 <div class="home-subtabs-bar" id="home-subtabs-bar" role="tablist" aria-label="Home Hub Sections">
-                    <button type="button" class="home-subtab-btn active" data-hometab="overview" role="tab" aria-selected="true">
+                    <button type="button" class="home-subtab-btn active" data-hometab="guides" role="tab" aria-selected="true">
+                        📚 Pathway, Guides &amp; Credits
+                    </button>
+                    <button type="button" class="home-subtab-btn" data-hometab="overview" role="tab" aria-selected="false">
                         🧭 7 Learning Environments
                     </button>
                     <button type="button" class="home-subtab-btn" data-hometab="architecture" role="tab" aria-selected="false">
                         📐 Architecture, Pillars &amp; Pipelines
                     </button>
-                    <button type="button" class="home-subtab-btn" data-hometab="guides" role="tab" aria-selected="false">
-                        📚 Guides, Pathway &amp; Credits
-                    </button>
                 </div>
 
-                <div class="home-subtab-panel active" id="home-panel-overview">
+                <div class="home-subtab-panel active" id="home-panel-guides">
+                <div class="home-quickstart-section">
+                    <div class="quickstart-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
+                        <div>
+                            <div class="quickstart-badge">
+                                <span class="badge-dot">●</span>
+                                <span>RECOMMENDED LEARNING PATHWAY</span>
+                            </div>
+                            <h2>New to OSSim? Start Here</h2>
+                            <p>Follow this 4-step sequence to build your operating systems intuition from live interaction to kernel engineering:</p>
+                        </div>
+                        <div>
+                            <button class="btn-dashboard-pill" id="btn-open-student-dashboard" title="View Full Student Progress &amp; Mastery Dashboard">
+                                <span>📊</span> View Mastery Dashboard &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="quickstart-steps-grid">
+                        <!-- Step 1 -->
+                        <div class="quickstart-step-card" data-nav="desktop" tabindex="0" role="button" title="Step 1: The Playground">
+                            <div class="step-card-num">Step 1</div>
+                            <h4 class="step-card-title">Interact in The Playground</h4>
+                            <p class="step-card-desc">
+                                Launch <strong>OSSimDoc</strong> and type text to observe the <strong>8-stage keyboard/input processing pipeline</strong>. Then click <strong>Save Document</strong> to trace the <strong>7-stage storage-persistence pipeline</strong> from the application through the filesystem and storage controller.
+                            </p>
+                            <span class="step-card-link">Enter Playground &rarr;</span>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="quickstart-step-card" data-nav="workbench" tabindex="0" role="button" title="Step 2: The Classroom">
+                            <div class="step-card-num">Step 2</div>
+                            <h4 class="step-card-title">Explore Concepts in The Classroom</h4>
+                            <p class="step-card-desc">
+                                Master <strong>Dual-Mode Ring 3 vs 0</strong>, <strong>Process Life Cycles</strong>, and <strong>Memory MMU</strong> through 18 interactive visual sandboxes with real-world analogies.
+                            </p>
+                            <span class="step-card-link">Open Classroom &rarr;</span>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="quickstart-step-card" data-nav="algorithms" tabindex="0" role="button" title="Step 3: The Workshop">
+                            <div class="step-card-num">Step 3</div>
+                            <h4 class="step-card-title">Solve Algorithms in The Workshop</h4>
+                            <p class="step-card-desc">
+                                Simulate and compare <strong>19 verified benchmark solvers</strong> across CPU scheduling, memory placement, page replacement, and disk head movement.
+                            </p>
+                            <span class="step-card-link">Launch Workshop &rarr;</span>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="quickstart-step-card" data-nav="quest" tabindex="0" role="button" title="Step 4: OS Builder Quest">
+                            <div class="step-card-num">Step 4</div>
+                            <h4 class="step-card-title">Build Kernels in OS Builder Quest</h4>
+                            <p class="step-card-desc">
+                                Advance through <strong>Levels 0 to 5</strong> across 10 milestone quests—from modular kernel integration to architecture-specific bare-metal execution simulation on x86 and RISC-V.
+                            </p>
+                            <span class="step-card-link">Start OS Builder Quest &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="home-docs-section">
+                    <div class="section-heading" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
+                        <div>
+                            <h2>📚 Official Guides &amp; Verification Manuals</h2>
+                            <p>Read the comprehensive course documentation, lab manuals, and exhaustive test audits directly in your browser:</p>
+                        </div>
+                        <div class="doc-badge-pill">
+                            <span>✨ In-Browser Interactive Reader • 100% Offline</span>
+                        </div>
+                    </div>
+                    <div class="home-docs-grid">
+                        <!-- Guide Card 1: User & Lab Manual -->
+                        <div class="home-doc-card card-doc-user" id="btn-open-user-guide" tabindex="0" role="button" title="Open Complete User &amp; Laboratory Instruction Manual">
+                            <div class="doc-card-top">
+                                <span class="doc-card-badge badge-blue">Operating Systems • Lab Manual</span>
+                                <span class="doc-format-tag">📖 Complete Guide</span>
+                            </div>
+                            <div class="doc-card-body">
+                                <h3 class="doc-card-title">1. Complete User &amp; Laboratory Manual</h3>
+                                <div class="doc-card-subtitle">Comprehensive Operating Systems Course Curriculum Guide</div>
+                                <p class="doc-card-desc">
+                                    Step-by-step documentation detailing system setup, Living OS Desktop hardware & I/O pipelines, 18 Classroom concepts with textbook analogies, multi-algorithm solvers in The Workshop, exam challenge problem sets, and OS Builder Quest milestone levels 0 to 5.
+                                </p>
+                            </div>
+                            <div class="doc-card-footer">
+                                <button class="doc-card-btn btn-user-guide">Open User &amp; Lab Manual ➔</button>
+                            </div>
+                        </div>
+
+                        <!-- Guide Card 2: Test & Validation Guide -->
+                        <div class="home-doc-card card-doc-test" id="btn-open-test-guide" tabindex="0" role="button" title="Open Test &amp; Validation Guide">
+                            <div class="doc-card-top">
+                                <span class="doc-card-badge badge-emerald">Quality Assurance • 749 Tests / 18 Suites</span>
+                                <span class="doc-format-tag">🧪 Verification Audit</span>
+                            </div>
+                            <div class="doc-card-body">
+                                <h3 class="doc-card-title">2. Test &amp; Validation Guide</h3>
+                                <div class="doc-card-subtitle">Domain-Invariant Verification &amp; Automated Testing Audit</div>
+                                <p class="doc-card-desc">
+                                    Exhaustive verification manual establishing formal domain invariants across CPU scheduling, memory management, synchronization, deadlock safety vectors, SeaBIOS/OpenSBI hardware consoles, and the complete 18-suite, 749-test automated continuous integration battery.
+                                </p>
+                            </div>
+                            <div class="doc-card-footer">
+                                <button class="doc-card-btn btn-test-guide">Open Test &amp; Validation Guide ➔</button>
+                            </div>
+                        </div>
+
+                        <!-- Guide Card 3: Step-by-Step Playbook -->
+                        <div class="home-doc-card card-doc-playbook" id="btn-open-playbook-guide" tabindex="0" role="button" title="Open Step-by-Step Learner Workflow Playbook">
+                            <div class="doc-card-top">
+                                <span class="doc-card-badge badge-amber">Hands-On Lab • 8 Rooms Action Protocol</span>
+                                <span class="doc-format-tag">⚡ Action Playbook</span>
+                            </div>
+                            <div class="doc-card-body">
+                                <h3 class="doc-card-title">3. Step-by-Step Learner Playbook</h3>
+                                <div class="doc-card-subtitle">Exhaustive Click-by-Click Action &amp; Observation Manual</div>
+                                <p class="doc-card-desc">
+                                    Granular 3-column action protocol (What to Click ➔ Where to Look / What Changes ➔ How to Understand What Happened) covering every interactive control, slider, button, and command macro across all 8 rooms (Landing Home + 7 specialized environments).
+                                </p>
+                            </div>
+                            <div class="doc-card-footer">
+                                <button class="doc-card-btn btn-playbook-guide">Open Step-by-Step Playbook ➔</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Syllabus Mapping Strip -->
+                <div class="home-syllabus-strip">
+                    <div class="syllabus-header">
+                        <h4>Academic Curriculum Mapping (Operating Systems • Silberschatz Scope)</h4>
+                    </div>
+                    <div class="syllabus-grid">
+                        <div class="syllabus-col">
+                            <strong>Unit 1: Foundations &amp; Concurrency</strong>
+                            <p>OS Services, Dual-Mode CPU, System Calls, Process Hierarchy, 5-State Life Cycle, Threads (1:1, M:1, M:M), and CPU Scheduling (FCFS, SJF, SRTF, RR).</p>
+                        </div>
+                        <div class="syllabus-col">
+                            <strong>Unit 2: Synchronization &amp; Deadlocks</strong>
+                            <p>Critical Section Problem, Peterson's Algorithm, Semaphores, Classic Sync Problems (Bounded Buffer, Dining Philosophers), and Banker's Deadlock Avoidance.</p>
+                        </div>
+                        <div class="syllabus-col">
+                            <strong>Unit 3: Memory &amp; Storage Subsystems</strong>
+                            <p>Contiguous Allocation (First/Best/Worst Fit), Paging &amp; TLB EMAT, Virtual Memory Page Replacement (FIFO, LRU, OPT, Belady's Anomaly), and Disk Arm Scheduling.</p>
+                        </div>
+                        <div class="syllabus-col">
+                            <strong>Unit 4: Modern Virtualization &amp; Containers</strong>
+                            <p>Hypervisors vs OS Containers, Linux Namespaces (PID, Mount, Net), Control Groups (cgroups v2), CFS Bandwidth Throttling, and Solid-State NVMe SSD / FTL Mechanics.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Credits & Authorship Section -->
+                <div class="home-credits-section">
+                    <div class="credits-header">
+                        <span class="credits-pill">✨ Project Credits &amp; Attribution</span>
+                        <h3>Authorship, Conceptual Design &amp; Development Credits</h3>
+                        <p>Operating Systems Suite (OSSim) — Developed for Undergraduate Systems &amp; Engineering Education</p>
+                    </div>
+
+                    <div class="credits-grid">
+                        <!-- Credit Card 1: Author, Creator & Designer -->
+                        <div class="credit-card creator-card">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
+                                <div class="credit-icon">👨‍🏫</div>
+                                <span class="credit-badge gold-badge">Author &amp; Creator</span>
+                            </div>
+                            <h4 class="credit-name">Sivraj P.</h4>
+                            <div class="credit-role">Concept, Idea, Pedagogical Architecture &amp; System Design</div>
+                            <div class="credit-affiliation">
+                                <span>Author, Creator &amp; Designer</span>
+                            </div>
+                            <p class="credit-desc">
+                                Conceived the vision of an interactive operating systems educational continuum. Designed the multi-tier laboratory architecture (Living OS Desktop, 18-Concept Classroom, Algorithmic Workshop, and Test Centre), syllabus problem sets, interactive hardware-pipeline model, "With OS vs Without OS (Direct Hardware Execution)" contrast methodology, and curricular visual benchmarks.
+                            </p>
+                        </div>
+
+                        <!-- Credit Card 2: AI Co-Developer -->
+                        <div class="credit-card ai-card">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
+                                <div class="credit-icon">🤖</div>
+                                <span class="credit-badge blue-badge">AI Assistant &amp; Co-Developer</span>
+                            </div>
+                            <h4 class="credit-name">Antigravity</h4>
+                            <div class="credit-role">Advanced Agentic AI Pair Programmer</div>
+                            <div class="credit-affiliation">
+                                <span>Google DeepMind</span>
+                                <span>Advanced Agentic Coding</span>
+                            </div>
+                            <p class="credit-desc">
+                                Collaborative pair programming, software engineering, client-side architectural implementation, reactive virtual hardware models (VirtualCPU, VirtualMMU, VirtualBus, ProcessManager), algorithmic solvers with pixel-precise Gantt chart engines, 18-concept interactive classroom workbench sandboxes, automated grading engines, zero-CORS bundling, and full 18-suite, 749-test automated continuous integration battery.
+                            </p>
+                        </div>
+
+                        <!-- Credit Card 3: Technologies & Tools -->
+                        <div class="credit-card tools-card">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
+                                <div class="credit-icon">🛠️</div>
+                                <span class="credit-badge emerald-badge">Tools &amp; Technologies</span>
+                            </div>
+                            <h4 class="credit-name">Engineering Stack</h4>
+                            <div class="credit-role">Modern Web Standards &amp; Verification Toolchain</div>
+                            <div class="credit-tools-list">
+                                <span class="tool-tag">HTML5 Semantic UI</span>
+                                <span class="tool-tag">CSS3 Custom Properties</span>
+                                <span class="tool-tag">Vanilla ES6+ JS</span>
+                                <span class="tool-tag">High-DPI SVG Vectors</span>
+                                <span class="tool-tag">KaTeX Math (LaTeX)</span>
+                                <span class="tool-tag">Edge / Chromium CI</span>
+                                <span class="tool-tag">Python Build Harness</span>
+                                <span class="tool-tag">Zero-CORS Offline Engine</span>
+                            </div>
+                            <p class="credit-desc">
+                                Engineered with 100% offline, zero-external-dependency web technologies. Operates locally via standard modern browsers on any platform without requiring local servers, Node.js, or cloud infrastructure.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Academic Course Alignment Strip -->
+                    <div class="credits-footer">
+                        <div><strong>Curricular Foundation:</strong> The syllabus of 23ELC211 Operating Systems, B.Tech. Electrical and Computer Engineering, Department of Electrical and Electronics Engineering, Amrita Vishwa Vidyapeetham was used as the basic course to set the structure.</div>
+                        <div>Grounded in foundational principles from <em>Operating System Concepts</em> (Silberschatz, Galvin, and Gagne).</div>
+                    </div>
+                </div>
+
+                </div>
+
+                <div class="home-subtab-panel" id="home-panel-overview">
                 <!-- Main Rooms Section -->
                 <div class="home-modules-section">
                     <div class="section-heading">
@@ -810,235 +1037,6 @@
                 </div>
 
 
-                </div>
-
-                <div class="home-subtab-panel" id="home-panel-guides">
-                <div class="home-quickstart-section">
-                    <div class="quickstart-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
-                        <div>
-                            <div class="quickstart-badge">
-                                <span class="badge-dot">●</span>
-                                <span>RECOMMENDED LEARNING PATHWAY</span>
-                            </div>
-                            <h2>New to OSSim? Start Here</h2>
-                            <p>Follow this 4-step sequence to build your operating systems intuition from live interaction to kernel engineering:</p>
-                        </div>
-                        <div>
-                            <button class="btn-dashboard-pill" id="btn-open-student-dashboard" title="View Full Student Progress &amp; Mastery Dashboard">
-                                <span>📊</span> View Mastery Dashboard &rarr;
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="quickstart-steps-grid">
-                        <!-- Step 1 -->
-                        <div class="quickstart-step-card" data-nav="desktop" tabindex="0" role="button" title="Step 1: The Playground">
-                            <div class="step-card-num">Step 1</div>
-                            <h4 class="step-card-title">Interact in The Playground</h4>
-                            <p class="step-card-desc">
-                                Launch <strong>OSSimDoc</strong> and type text to observe the <strong>8-stage keyboard/input processing pipeline</strong>. Then click <strong>Save Document</strong> to trace the <strong>7-stage storage-persistence pipeline</strong> from the application through the filesystem and storage controller.
-                            </p>
-                            <span class="step-card-link">Enter Playground &rarr;</span>
-                        </div>
-
-                        <!-- Step 2 -->
-                        <div class="quickstart-step-card" data-nav="workbench" tabindex="0" role="button" title="Step 2: The Classroom">
-                            <div class="step-card-num">Step 2</div>
-                            <h4 class="step-card-title">Explore Concepts in The Classroom</h4>
-                            <p class="step-card-desc">
-                                Master <strong>Dual-Mode Ring 3 vs 0</strong>, <strong>Process Life Cycles</strong>, and <strong>Memory MMU</strong> through 18 interactive visual sandboxes with real-world analogies.
-                            </p>
-                            <span class="step-card-link">Open Classroom &rarr;</span>
-                        </div>
-
-                        <!-- Step 3 -->
-                        <div class="quickstart-step-card" data-nav="algorithms" tabindex="0" role="button" title="Step 3: The Workshop">
-                            <div class="step-card-num">Step 3</div>
-                            <h4 class="step-card-title">Solve Algorithms in The Workshop</h4>
-                            <p class="step-card-desc">
-                                Simulate and compare <strong>19 verified benchmark solvers</strong> across CPU scheduling, memory placement, page replacement, and disk head movement.
-                            </p>
-                            <span class="step-card-link">Launch Workshop &rarr;</span>
-                        </div>
-
-                        <!-- Step 4 -->
-                        <div class="quickstart-step-card" data-nav="quest" tabindex="0" role="button" title="Step 4: OS Builder Quest">
-                            <div class="step-card-num">Step 4</div>
-                            <h4 class="step-card-title">Build Kernels in OS Builder Quest</h4>
-                            <p class="step-card-desc">
-                                Advance through <strong>Levels 0 to 5</strong> across 10 milestone quests—from modular kernel integration to architecture-specific bare-metal execution simulation on x86 and RISC-V.
-                            </p>
-                            <span class="step-card-link">Start OS Builder Quest &rarr;</span>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="home-docs-section">
-                    <div class="section-heading" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
-                        <div>
-                            <h2>📚 Official Guides &amp; Verification Manuals</h2>
-                            <p>Read the comprehensive course documentation, lab manuals, and exhaustive test audits directly in your browser:</p>
-                        </div>
-                        <div class="doc-badge-pill">
-                            <span>✨ In-Browser Interactive Reader • 100% Offline</span>
-                        </div>
-                    </div>
-                    <div class="home-docs-grid">
-                        <!-- Guide Card 1: User & Lab Manual -->
-                        <div class="home-doc-card card-doc-user" id="btn-open-user-guide" tabindex="0" role="button" title="Open Complete User &amp; Laboratory Instruction Manual">
-                            <div class="doc-card-top">
-                                <span class="doc-card-badge badge-blue">Operating Systems • Lab Manual</span>
-                                <span class="doc-format-tag">📖 Complete Guide</span>
-                            </div>
-                            <div class="doc-card-body">
-                                <h3 class="doc-card-title">1. Complete User &amp; Laboratory Manual</h3>
-                                <div class="doc-card-subtitle">Comprehensive Operating Systems Course Curriculum Guide</div>
-                                <p class="doc-card-desc">
-                                    Step-by-step documentation detailing system setup, Living OS Desktop hardware & I/O pipelines, 18 Classroom concepts with textbook analogies, multi-algorithm solvers in The Workshop, exam challenge problem sets, and OS Builder Quest milestone levels 0 to 5.
-                                </p>
-                            </div>
-                            <div class="doc-card-footer">
-                                <button class="doc-card-btn btn-user-guide">Open User &amp; Lab Manual ➔</button>
-                            </div>
-                        </div>
-
-                        <!-- Guide Card 2: Test & Validation Guide -->
-                        <div class="home-doc-card card-doc-test" id="btn-open-test-guide" tabindex="0" role="button" title="Open Test &amp; Validation Guide">
-                            <div class="doc-card-top">
-                                <span class="doc-card-badge badge-emerald">Quality Assurance • 749 Tests / 18 Suites</span>
-                                <span class="doc-format-tag">🧪 Verification Audit</span>
-                            </div>
-                            <div class="doc-card-body">
-                                <h3 class="doc-card-title">2. Test &amp; Validation Guide</h3>
-                                <div class="doc-card-subtitle">Domain-Invariant Verification &amp; Automated Testing Audit</div>
-                                <p class="doc-card-desc">
-                                    Exhaustive verification manual establishing formal domain invariants across CPU scheduling, memory management, synchronization, deadlock safety vectors, SeaBIOS/OpenSBI hardware consoles, and the complete 18-suite, 749-test automated continuous integration battery.
-                                </p>
-                            </div>
-                            <div class="doc-card-footer">
-                                <button class="doc-card-btn btn-test-guide">Open Test &amp; Validation Guide ➔</button>
-                            </div>
-                        </div>
-
-                        <!-- Guide Card 3: Step-by-Step Playbook -->
-                        <div class="home-doc-card card-doc-playbook" id="btn-open-playbook-guide" tabindex="0" role="button" title="Open Step-by-Step Learner Workflow Playbook">
-                            <div class="doc-card-top">
-                                <span class="doc-card-badge badge-amber">Hands-On Lab • 8 Rooms Action Protocol</span>
-                                <span class="doc-format-tag">⚡ Action Playbook</span>
-                            </div>
-                            <div class="doc-card-body">
-                                <h3 class="doc-card-title">3. Step-by-Step Learner Playbook</h3>
-                                <div class="doc-card-subtitle">Exhaustive Click-by-Click Action &amp; Observation Manual</div>
-                                <p class="doc-card-desc">
-                                    Granular 3-column action protocol (What to Click ➔ Where to Look / What Changes ➔ How to Understand What Happened) covering every interactive control, slider, button, and command macro across all 8 rooms (Landing Home + 7 specialized environments).
-                                </p>
-                            </div>
-                            <div class="doc-card-footer">
-                                <button class="doc-card-btn btn-playbook-guide">Open Step-by-Step Playbook ➔</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Academic Syllabus Mapping Strip -->
-                <div class="home-syllabus-strip">
-                    <div class="syllabus-header">
-                        <h4>Academic Curriculum Mapping (Operating Systems • Silberschatz Scope)</h4>
-                    </div>
-                    <div class="syllabus-grid">
-                        <div class="syllabus-col">
-                            <strong>Unit 1: Foundations &amp; Concurrency</strong>
-                            <p>OS Services, Dual-Mode CPU, System Calls, Process Hierarchy, 5-State Life Cycle, Threads (1:1, M:1, M:M), and CPU Scheduling (FCFS, SJF, SRTF, RR).</p>
-                        </div>
-                        <div class="syllabus-col">
-                            <strong>Unit 2: Synchronization &amp; Deadlocks</strong>
-                            <p>Critical Section Problem, Peterson's Algorithm, Semaphores, Classic Sync Problems (Bounded Buffer, Dining Philosophers), and Banker's Deadlock Avoidance.</p>
-                        </div>
-                        <div class="syllabus-col">
-                            <strong>Unit 3: Memory &amp; Storage Subsystems</strong>
-                            <p>Contiguous Allocation (First/Best/Worst Fit), Paging &amp; TLB EMAT, Virtual Memory Page Replacement (FIFO, LRU, OPT, Belady's Anomaly), and Disk Arm Scheduling.</p>
-                        </div>
-                        <div class="syllabus-col">
-                            <strong>Unit 4: Modern Virtualization &amp; Containers</strong>
-                            <p>Hypervisors vs OS Containers, Linux Namespaces (PID, Mount, Net), Control Groups (cgroups v2), CFS Bandwidth Throttling, and Solid-State NVMe SSD / FTL Mechanics.</p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- Project Credits & Authorship Section -->
-                <div class="home-credits-section">
-                    <div class="credits-header">
-                        <span class="credits-pill">✨ Project Credits &amp; Attribution</span>
-                        <h3>Authorship, Conceptual Design &amp; Development Credits</h3>
-                        <p>Operating Systems Suite (OSSim) — Developed for Undergraduate Systems &amp; Engineering Education</p>
-                    </div>
-
-                    <div class="credits-grid">
-                        <!-- Credit Card 1: Author, Creator & Designer -->
-                        <div class="credit-card creator-card">
-                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
-                                <div class="credit-icon">👨‍🏫</div>
-                                <span class="credit-badge gold-badge">Author &amp; Creator</span>
-                            </div>
-                            <h4 class="credit-name">Sivraj P.</h4>
-                            <div class="credit-role">Concept, Idea, Pedagogical Architecture &amp; System Design</div>
-                            <div class="credit-affiliation">
-                                <span>Author, Creator &amp; Designer</span>
-                            </div>
-                            <p class="credit-desc">
-                                Conceived the vision of an interactive operating systems educational continuum. Designed the multi-tier laboratory architecture (Living OS Desktop, 18-Concept Classroom, Algorithmic Workshop, and Test Centre), syllabus problem sets, interactive hardware-pipeline model, "With OS vs Without OS (Direct Hardware Execution)" contrast methodology, and curricular visual benchmarks.
-                            </p>
-                        </div>
-
-                        <!-- Credit Card 2: AI Co-Developer -->
-                        <div class="credit-card ai-card">
-                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
-                                <div class="credit-icon">🤖</div>
-                                <span class="credit-badge blue-badge">AI Assistant &amp; Co-Developer</span>
-                            </div>
-                            <h4 class="credit-name">Antigravity</h4>
-                            <div class="credit-role">Advanced Agentic AI Pair Programmer</div>
-                            <div class="credit-affiliation">
-                                <span>Google DeepMind</span>
-                                <span>Advanced Agentic Coding</span>
-                            </div>
-                            <p class="credit-desc">
-                                Collaborative pair programming, software engineering, client-side architectural implementation, reactive virtual hardware models (VirtualCPU, VirtualMMU, VirtualBus, ProcessManager), algorithmic solvers with pixel-precise Gantt chart engines, 18-concept interactive classroom workbench sandboxes, automated grading engines, zero-CORS bundling, and full 18-suite, 749-test automated continuous integration battery.
-                            </p>
-                        </div>
-
-                        <!-- Credit Card 3: Technologies & Tools -->
-                        <div class="credit-card tools-card">
-                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
-                                <div class="credit-icon">🛠️</div>
-                                <span class="credit-badge emerald-badge">Tools &amp; Technologies</span>
-                            </div>
-                            <h4 class="credit-name">Engineering Stack</h4>
-                            <div class="credit-role">Modern Web Standards &amp; Verification Toolchain</div>
-                            <div class="credit-tools-list">
-                                <span class="tool-tag">HTML5 Semantic UI</span>
-                                <span class="tool-tag">CSS3 Custom Properties</span>
-                                <span class="tool-tag">Vanilla ES6+ JS</span>
-                                <span class="tool-tag">High-DPI SVG Vectors</span>
-                                <span class="tool-tag">KaTeX Math (LaTeX)</span>
-                                <span class="tool-tag">Edge / Chromium CI</span>
-                                <span class="tool-tag">Python Build Harness</span>
-                                <span class="tool-tag">Zero-CORS Offline Engine</span>
-                            </div>
-                            <p class="credit-desc">
-                                Engineered with 100% offline, zero-external-dependency web technologies. Operates locally via standard modern browsers on any platform without requiring local servers, Node.js, or cloud infrastructure.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Academic Course Alignment Strip -->
-                    <div class="credits-footer">
-                        <div><strong>Curricular Foundation:</strong> The syllabus of 23ELC211 Operating Systems, B.Tech. Electrical and Computer Engineering, Department of Electrical and Electronics Engineering, Amrita Vishwa Vidyapeetham was used as the basic course to set the structure.</div>
-                        <div>Grounded in foundational principles from <em>Operating System Concepts</em> (Silberschatz, Galvin, and Gagne).</div>
-                    </div>
-                </div>
                 </div>
 
             </div>

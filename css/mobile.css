@@ -391,7 +391,7 @@
 /* ==============================================================================
    Comprehensive Mobile & Tablet Adaptation — Large Readable Native Sizing Flow
    ============================================================================== */
-@media (max-width: 1024px), ((pointer: coarse) and (max-width: 1280px)) {
+@media (max-width: 1024px), (pointer: coarse) {
     /* 1. Universal Containment & Large Readable Base Scale (20px root) */
     *, *::before, *::after {
         box-sizing: border-box !important;
