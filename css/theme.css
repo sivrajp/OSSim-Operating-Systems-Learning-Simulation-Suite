@@ -71,7 +71,7 @@ body {
 header.app-header {
     background: linear-gradient(135deg, var(--primary) 0%, #0F2038 100%);
     border-bottom: 2px solid var(--accent);
-    padding: 0.35rem 1.25rem 0.3rem 1.25rem;
+    padding: 0.35rem 0.75rem 0.3rem 0.75rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -125,11 +125,11 @@ header.app-header {
 .header-ribbon-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    flex-wrap: nowrap;
     width: 100%;
     max-width: 1440px;
-    gap: 0.45rem;
+    gap: 0.35rem;
 }
 
 /* 3. Below Ribbon: Header Subtitle Strip */
@@ -186,10 +186,10 @@ header.app-header {
 /* Navigation Tabs */
 .nav-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
+    flex-wrap: nowrap;
+    gap: 0.15rem;
     background: rgba(0, 0, 0, 0.25);
-    padding: 0.22rem;
+    padding: 0.2rem;
     border-radius: var(--radius-md);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -198,15 +198,15 @@ header.app-header {
     background: transparent;
     border: none;
     color: var(--text-secondary);
-    padding: 0.35rem 0.52rem;
+    padding: 0.34rem 0.42rem;
     border-radius: var(--radius-sm);
-    font-size: 0.74rem;
+    font-size: clamp(0.66rem, 0.84vw, 0.76rem);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
-    gap: 0.28rem;
+    gap: 0.22rem;
     white-space: nowrap;
 }
 
@@ -225,7 +225,7 @@ header.app-header {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.3rem;
     flex-shrink: 0;
 }
 
@@ -3679,14 +3679,14 @@ main#app-viewport {
     color: #38BDF8;
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 6px;
-    padding: 4px 9px;
-    font-size: 0.73rem;
+    padding: 4px 7px;
+    font-size: clamp(0.65rem, 0.8vw, 0.74rem);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
 }
 
@@ -3739,14 +3739,14 @@ main#app-viewport {
     color: #10B981;
     border: 1px solid rgba(16, 185, 129, 0.3);
     border-radius: 6px;
-    padding: 4px 9px;
-    font-size: 0.73rem;
+    padding: 4px 7px;
+    font-size: clamp(0.65rem, 0.8vw, 0.74rem);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
 }
 
@@ -3761,14 +3761,14 @@ main#app-viewport {
     color: #38BDF8;
     border: 1px solid rgba(56, 189, 248, 0.3);
     border-radius: 6px;
-    padding: 4px 9px;
-    font-size: 0.73rem;
+    padding: 4px 7px;
+    font-size: clamp(0.65rem, 0.8vw, 0.74rem);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
 }
 
