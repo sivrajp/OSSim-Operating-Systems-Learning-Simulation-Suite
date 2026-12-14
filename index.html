@@ -16,9 +16,10 @@
     <script>
     (function() {
         function checkMobile() {
-            var isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+            var isCoarse = false;
             var isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-            var isNarrow = (window.innerWidth <= 1024) || (screen && screen.width <= 1024);
+            var vw = window.innerWidth || document.documentElement.clientWidth || (screen ? screen.width : 0);
+            var isNarrow = vw > 0 && vw <= 1024;
             if (isCoarse || isMobileUA || isNarrow) {
                 document.documentElement.classList.add('mobile-layout');
             } else {
@@ -26,13 +27,14 @@
             }
         }
         checkMobile();
+        window.addEventListener('DOMContentLoaded', checkMobile);
         window.addEventListener('resize', checkMobile);
         window.addEventListener('orientationchange', checkMobile);
     })();
     </script>
     <style>
         /* Immediate Critical Mobile Layout - Eliminates desktop zoom-out & enforces readable size */
-        @media (max-width: 1024px), (pointer: coarse) {
+        @media (max-width: 1024px) {
             html, body {
                 width: 100% !important;
                 max-width: 100vw !important;
