@@ -13,12 +13,11 @@
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js')
                 .then((registration) => {
+                    // Fix (audit): a second .then() received `undefined` and threw on `.scope`.
+                    if (!registration) return;
                     console.log('[OSSim PWA] Service Worker registered successfully with scope:', registration.scope);
                     // Check for updates periodically
-                    registration.update();
-                })
-                .then((registration) => {
-                    console.log('[OSSim PWA] Service Worker registered successfully with scope:', registration.scope);
+                    return registration.update();
                 })
                 .catch((error) => {
                     console.warn('[OSSim PWA] Service Worker registration failed:', error);
@@ -212,6 +211,19 @@
 
     // 5. Initialize Classroom & Workshop Mobile Selectors (Dropdown / Drawer)
     function initMobileViewSelectors() {
+        // The Workshop redraws its tab bar when a tab is clicked, so a drawer opened afterwards would be
+        // opened on a detached copy. Open it before the click reaches the tab, and skip the redraw.
+        document.addEventListener('click', (e) => {
+            const tab = e.target.closest && e.target.closest('.algo-subnav .algo-tab-btn.active');
+            if (!tab) return;
+            const subnav = tab.closest('.algo-subnav');
+            const collapsed = Array.from(subnav.querySelectorAll('.algo-tab-btn')).some((b) => !b.offsetWidth);
+            if (!collapsed && !subnav.classList.contains('open-drawer')) return; // all tabs already visible
+            const open = subnav.classList.toggle('open-drawer');
+            tab.setAttribute('aria-expanded', String(open));
+            e.stopPropagation();
+        }, true);
+
         document.addEventListener('click', (e) => {
             // A. The Classroom Topic Selector
             const sidebarHeader = e.target.closest('.classroom-sidebar-header');
@@ -252,16 +264,7 @@
                 return;
             }
 
-            // B. The Workshop Solver Selector
-            const activeAlgoTab = e.target.closest('.algo-subnav .algo-tab-btn.active');
-            if (activeAlgoTab) {
-                const subnav = activeAlgoTab.closest('.algo-subnav');
-                if (subnav) {
-                    subnav.classList.toggle('open-drawer');
-                }
-                return;
-            }
-
+            // B. The Workshop Solver Selector (opening is handled in the capture listener below)
             const anyAlgoTab = e.target.closest('.algo-subnav .algo-tab-btn');
             if (anyAlgoTab) {
                 const subnav = anyAlgoTab.closest('.algo-subnav');

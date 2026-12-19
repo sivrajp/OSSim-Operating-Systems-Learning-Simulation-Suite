@@ -1,0 +1,108 @@
+// Generates css/redesign.css: a colour/typography override layer for the "Datasheet" redesign.
+//
+// For every rule in the original stylesheets (and the inline <style> blocks in index.html) that sets a
+// colour, font family or a font size below 11px, it emits the same selector (inside the same @media /
+// @supports wrappers) with the re-mapped values. Loaded after the originals, these rules win by source
+// order at identical specificity, so the original CSS files stay byte-for-byte unchanged.
+// Hand-written design rules from manual.css are appended last.
+//
+// Usage:  cd tools/reskin && npm install && npm run build
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import postcss from 'postcss';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const app = path.resolve(here, '../..');
+
+// Load the shared mapping engine (same code the browser runs).
+const sandbox = { globalThis: {} };
+sandbox.globalThis = sandbox;
+vm.runInNewContext(fs.readFileSync(path.join(app, 'js/ossim-reskin.js'), 'utf8'), sandbox);
+const { mapDecls, mapValue } = sandbox.OSSimReskin;
+
+const SOURCES = ['css/theme.css', 'css/desktop.css', 'css/visualizers.css', 'css/mobile.css'];
+const html = fs.readFileSync(path.join(app, 'index.html'), 'utf8');
+const inlineStyles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]);
+
+const out = [];
+
+// Pre-pass: selectors whose background is a solid colour anywhere (any rule, any state such as :hover)
+// keep light text, e.g. ".btn-play { background: var(--success) }" + ".btn-play { color: white }".
+const solidSelectors = new Set();
+// Same selector only: a solid :hover state must not make the resting state "solid".
+const baseSel = (sel) => sel.split(',').map((x) => x.trim().replace(/\s+/g, ' ')).join(',');
+function prepass(css) {
+  postcss.parse(css).walkRules((rule) => {
+    const decls = rule.nodes.filter((n) => n.type === 'decl').map((d) => ({ prop: d.prop, value: d.value }));
+    const button = /btn|button/i.test(rule.selector);
+    const probe = mapDecls(decls.concat([{ prop: 'color', value: '#ffffff' }]), { button });
+    const textChange = probe.find((c) => c.prop === 'color');
+    if (!textChange) baseSel(rule.selector).split(',').forEach((x) => solidSelectors.add(x));
+  });
+}
+const stats = { rules: 0, decls: 0, keyframes: 0 };
+
+function wrappers(node) {
+  const chain = [];
+  for (let p = node.parent; p && p.type !== 'root'; p = p.parent) {
+    if (p.type === 'atrule') chain.unshift(`@${p.name} ${p.params}`);
+  }
+  return chain;
+}
+
+function emit(chain, body) {
+  let s = body;
+  for (let i = chain.length - 1; i >= 0; i--) s = `${chain[i]} {\n${s.replace(/^/gm, '  ')}\n}`;
+  out.push(s);
+}
+
+function processCss(css, label) {
+  const root = postcss.parse(css, { from: label });
+  out.push(`\n/* ===== from ${label} ===== */`);
+  root.walkAtRules(/keyframes$/i, (at) => {
+    let changed = false;
+    const copy = at.clone();
+    copy.walkDecls((d) => {
+      const role = sandbox.OSSimReskin.ROLE[d.prop.toLowerCase()];
+      if (!role) return;
+      const nv = mapValue(d.value, role, {});
+      if (nv !== d.value) { d.value = nv; changed = true; }
+    });
+    if (changed) { emit(wrappers(at), copy.toString()); stats.keyframes++; }
+  });
+  root.walkRules((rule) => {
+    if (rule.parent && rule.parent.type === 'atrule' && /keyframes$/i.test(rule.parent.name)) return;
+    const decls = rule.nodes.filter((n) => n.type === 'decl').map((d) => ({ prop: d.prop, value: d.value, important: d.important }));
+    if (!decls.length) return;
+    // The hint only applies to rules that do not paint their own background.
+    const ownsBg = decls.some((d) => /^background(-color|-image)?$/i.test(d.prop));
+    const onSolid = !ownsBg && baseSel(rule.selector).split(',').every((x) => solidSelectors.has(x));
+    // Emit every colour/font declaration of a rule (changed or not) so the override layer keeps the
+    // original cascade order between rules; skip rules where nothing at all needed changing.
+    const button = /btn|button/i.test(rule.selector);
+    if (!mapDecls(decls, { onSolid, button }).length) return;
+    const changes = mapDecls(decls, { onSolid, button }, true);
+    stats.rules++; stats.decls += changes.length;
+    const body = changes.map((c) => `  ${c.prop}: ${c.value}${c.important ? ' !important' : ''};`).join('\n');
+    emit(wrappers(rule), `${rule.selector} {\n${body}\n}`);
+  });
+}
+
+for (const f of SOURCES) prepass(fs.readFileSync(path.join(app, f), 'utf8'));
+inlineStyles.forEach(prepass);
+for (const f of SOURCES) processCss(fs.readFileSync(path.join(app, f), 'utf8'), f);
+inlineStyles.forEach((css, i) => processCss(css, `index.html <style> #${i + 1}`));
+
+const header = `/* ==============================================================================
+   OSSim — "Datasheet" redesign layer (PROPOSAL, for the author's review)
+   GENERATED by tools/reskin/build-redesign-css.mjs — do not edit by hand.
+   Edit tools/reskin/manual.css (hand-written rules) or js/ossim-reskin.js (colour mapping) and rebuild.
+   The original stylesheets are unchanged; remove this file's <link> to restore the original look.
+   Generated rules: ${stats.rules} (${stats.decls} declarations, ${stats.keyframes} keyframe sets)
+   ============================================================================== */
+`;
+const manual = fs.readFileSync(path.join(here, 'manual.css'), 'utf8');
+fs.writeFileSync(path.join(app, 'css/redesign.css'), header + out.join('\n\n') + '\n\n/* ===== hand-written design rules (tools/reskin/manual.css) ===== */\n' + manual);
+console.log(`css/redesign.css written: ${stats.rules} rules, ${stats.decls} declarations, ${stats.keyframes} keyframe sets`);

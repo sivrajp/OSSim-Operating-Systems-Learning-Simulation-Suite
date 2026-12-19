@@ -3,7 +3,7 @@
  * (C) Copyright Sivraj P. All rights reserved.
  */
 
-const CACHE_NAME = 'ossim-pwa-v1.3.6';
+const CACHE_NAME = 'ossim-pwa-v1.3.16';
 
 const PRECACHE_ASSETS = [
     './',
@@ -15,6 +15,18 @@ const PRECACHE_ASSETS = [
     './css/desktop.css',
     './css/visualizers.css',
     './css/mobile.css',
+    './css/redesign.css',
+    './css/shell.css',
+    './css/clean.css',
+    './js/ossim-reskin.js',
+    './js/ossim-a11y.js',
+    './js/ossim-shell.js',
+    './js/ossim-rooms.js',
+    './js/ossim-clean.js',
+    './fonts/atkinson-next-latin.woff2',
+    './fonts/atkinson-next-latin-ext.woff2',
+    './fonts/atkinson-mono-latin.woff2',
+    './fonts/atkinson-mono-latin-ext.woff2',
     './icons/icon-192.png',
     './icons/icon-512.png',
     './icons/icon-maskable-192.png',

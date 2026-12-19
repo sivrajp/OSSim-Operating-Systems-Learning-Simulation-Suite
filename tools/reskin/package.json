@@ -1,0 +1,8 @@
+{
+  "name": "ossim-reskin-tools",
+  "private": true,
+  "description": "Generates css/redesign.css from the original OSSim stylesheets (proposal). Not shipped to learners.",
+  "type": "module",
+  "scripts": { "build": "node build-redesign-css.mjs" },
+  "devDependencies": { "postcss": "^8.5.0" }
+}

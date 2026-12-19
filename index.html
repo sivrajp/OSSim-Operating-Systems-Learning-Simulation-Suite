@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>OSSim — Operating Systems Learning & Simulation Suite</title>
+    <title>Operating System Learning Suite</title>
     <!-- Google tag (gtag.js) - Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQWQGPP29T"></script>
     <script>
@@ -253,6 +253,13 @@
     <link rel="stylesheet" href="css/desktop.css">
     <link rel="stylesheet" href="css/visualizers.css">
     <link rel="stylesheet" href="css/mobile.css">
+    <!-- Redesign proposal (independent audit, Dec 2026): override layer + self-hosted Atkinson Hyperlegible.
+         Remove these two lines and the two scripts marked below to restore the original look. -->
+    <link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/redesign.css">
+    <!-- Layout shell from the redesign canvas: sidebar navigation, page structure, phone top bar -->
+    <link rel="stylesheet" href="css/shell.css">
+    <link rel="stylesheet" href="css/clean.css">
 </head>
 <body>
 
@@ -261,7 +268,7 @@
         <!-- 1. Above the ribbon: Tool Name (no course code) -->
         <div class="header-top-bar" data-nav="home" style="cursor:pointer;" title="Return to Suite Home">
             <div class="brand-logo">A</div>
-            <h1 class="tool-title">OPERATING SYSTEMS SUITE (OSSim)</h1>
+            <h1 class="tool-title">Operating System Learning Suite</h1>
             <span id="network-status-pill" class="offline-status-pill online">● Online</span>
             <button id="mobile-menu-toggle-btn" class="mobile-menu-toggle-btn" aria-label="Open Navigation Menu" title="Open All 8 Environments Menu">
                 <span class="menu-icon-bars">☰</span>
@@ -276,22 +283,22 @@
                     <span>🏠</span> Home
                 </button>
                 <button class="nav-tab-btn" data-tab="desktop" title="The Playground">
-                    <span>🎮</span> The Playground
+                    <span>🎮</span> Playground
                 </button>
                 <button class="nav-tab-btn" data-tab="workbench" title="The Classroom">
-                    <span>📚</span> The Classroom
+                    <span>📚</span> Classroom
                 </button>
                 <button class="nav-tab-btn" data-tab="algorithms" title="The Workshop">
-                    <span>⚙️</span> The Workshop
+                    <span>⚙️</span> Workshop
                 </button>
                 <button class="nav-tab-btn" data-tab="challenge" title="The Test Centre">
-                    <span>🎯</span> The Test Centre
+                    <span>🎯</span> Test Centre
                 </button>
                 <button class="nav-tab-btn" data-tab="quest" title="OS Builder Quest (Levels 0–5)">
                     <span>🏗️</span> OS Builder Quest
                 </button>
                 <button class="nav-tab-btn" data-tab="capstone" title="The Capstone Studio — App Foundry (Levels 0–5)">
-                    <span>🏭</span> The Capstone Studio
+                    <span>🏭</span> Capstone Studio
                 </button>
                 <button class="nav-tab-btn" data-tab="capstone-playground" title="The Capstone Playground — Live Synthesized Hardware Stage">
                     <span>🎮</span> Capstone Playground
@@ -301,13 +308,13 @@
             <!-- Header Actions -->
             <div class="header-actions">
                 <button class="btn-header-dashboard" id="header-btn-dashboard" title="Student Mastery Dashboard &amp; Learning Transcript">
-                    <span>📊</span> Mastery Dashboard
+                    <span>📊</span> Your progress
                 </button>
                 <button class="btn-header-sync" id="header-btn-sync" title="Sync, Backup, and Export Student Progress">
-                    <span>💾</span> Sync Progress
+                    <span>💾</span> Save or restore progress
                 </button>
                 <button class="btn-header-docs" id="header-btn-guides" title="Open Complete User &amp; Test Guides">
-                    <span>📖</span> Docs &amp; Guides
+                    <span>📖</span> Guides
                 </button>
             </div>
         </div>
@@ -327,13 +334,42 @@
         <!-- ================================================================= -->
         <div class="tab-view active" id="tab-view-home">
             <div class="home-container">
+                <!-- Redesign: Home introduction (design canvas "Home"). Links open rooms through the existing navigation. -->
+                <section class="ossim-home" aria-label="Introduction">
+                    <header class="ossim-home-hero">
+                        <div class="ossim-home-lede">
+                            <h2 class="ossim-home-title">Explore, simulate, and build how modern operating systems actually work — from CPU interrupts and scheduling to virtual memory, storage, and custom kernels.</h2>
+                            <p>OSSim runs a small simulated computer in your browser. Watch interrupts, page tables and schedulers work, compare algorithms on the same workload, then build a kernel yourself.</p>
+                            <p class="ossim-home-facts">Works offline &middot; 18 concepts &middot; 19 solvers &middot; 100 exam problems &middot; 749/749 core assertions, 955 automated checks</p>
+                        </div>
+                        <div class="ossim-home-resume">
+                            <p class="ossim-home-resume-title">Pick up where you left off</p>
+                            <p>Your progress is saved in this browser. Open it to see every room, or continue building your kernel.</p>
+                            <button type="button" class="ossim-btn-primary" id="ossim-continue-btn" data-go="quest">Continue the quest</button>
+                            <button type="button" class="ossim-btn-link" data-open="header-btn-dashboard">See your progress</button>
+                        </div>
+                    </header>
+
+                    <section class="ossim-home-path" aria-labelledby="ossim-path-h">
+                        <h2 id="ossim-path-h">New here? Go in this order</h2>
+                        <ol>
+                            <li><span class="ossim-num">1</span><button type="button" data-go="desktop">Use the Playground</button><span>Open OSSimDoc, type, and press Save. Follow that keystroke through 8 stages down to the disk.</span></li>
+                            <li><span class="ossim-num">2</span><button type="button" data-go="workbench">Learn it in the Classroom</button><span>18 concepts, from boot to containers, each with a working model and an everyday analogy.</span></li>
+                            <li><span class="ossim-num">3</span><button type="button" data-go="algorithms">Compare in the Workshop</button><span>Run 19 algorithms for scheduling, memory, paging and disks on the same input.</span></li>
+                            <li><span class="ossim-num">4</span><button type="button" data-go="quest">Build in OS Builder Quest</button><span>Ten subsystems, six levels, from snapping modules together to porting to RISC-V.</span></li>
+                        </ol>
+                    </section>
+
+                    <h2 class="ossim-home-more">Guides, Credits, Rooms and Architecture</h2>
+                </section>
+
                 <!-- Hero Header Banner -->
                 <div class="home-hero">
                     <div class="home-hero-badge">
                         <span class="badge-dot">●</span>
                         <span>INTERACTIVE OPERATING SYSTEMS PEDAGOGICAL CONTINUUM</span>
                     </div>
-                    <h1 class="home-hero-title">OPERATING SYSTEMS SUITE (OSSim)</h1>
+                    <h1 class="home-hero-title">Operating System Learning Suite</h1>
                     <p class="home-hero-subtitle">
                         An Interactive Pedagogical Simulation Suite Bridging Simulated Hardware Architecture, Kernel Services, and User Applications
                     </p>
@@ -347,7 +383,7 @@
                         <div class="stat-pill"><span class="stat-icon">📖</span> <span>18 Concepts &amp; Real-World Analogies</span></div>
                         <div class="stat-pill"><span class="stat-icon">⚡</span> <span>Dual-Mode Ring 3 vs 0 &amp; Dual-Storage (HDD/SSD)</span></div>
                         <div class="stat-pill"><span class="stat-icon">📊</span> <span>19 Verified Solvers (6 CPU + 3 Mem + 4 Paging + 6 Disk)</span></div>
-                        <div class="stat-pill"><span class="stat-icon">🧪</span> <span>18 Automated CI Suites (749/749 Passing 100%)</span></div>
+                        <div class="stat-pill"><span class="stat-icon">🧪</span> <span>18 Automated CI Suites (749/749 core assertions; 955 automated checks in total)</span></div>
                     </div>
                 </div>
 
@@ -357,13 +393,13 @@
                 <!-- Home Sub-Tabs Navigation Bar -->
                 <div class="home-subtabs-bar" id="home-subtabs-bar" role="tablist" aria-label="Home Hub Sections">
                     <button type="button" class="home-subtab-btn active" data-hometab="guides" role="tab" aria-selected="true">
-                        📚 Pathway, Guides &amp; Credits
+                        Guides and credits
                     </button>
                     <button type="button" class="home-subtab-btn" data-hometab="overview" role="tab" aria-selected="false">
-                        🧭 7 Learning Environments
+                        The rooms in detail
                     </button>
                     <button type="button" class="home-subtab-btn" data-hometab="architecture" role="tab" aria-selected="false">
-                        📐 Architecture, Pillars &amp; Pipelines
+                        How OSSim works
                     </button>
                 </div>
 
@@ -542,7 +578,7 @@
                                 <span>Author, Creator &amp; Designer</span>
                             </div>
                             <p class="credit-desc">
-                                Conceived the vision of an interactive operating systems educational continuum. Designed the multi-tier laboratory architecture (Living OS Desktop, 18-Concept Classroom, Algorithmic Workshop, and Test Centre), syllabus problem sets, interactive hardware-pipeline model, "With OS vs Without OS (Direct Hardware Execution)" contrast methodology, and curricular visual benchmarks.
+                                Conceived the vision of an interactive operating systems educational continuum. Designed the eight-environment laboratory architecture (Living OS Desktop Playground, 18-Concept Classroom, 19-Solver Algorithmic Workshop, 100-Problem Test Centre, OS Builder Quest Levels 0–5, Capstone Studio, and Capstone Playground), syllabus problem sets, interactive hardware-pipeline model, "With OS vs Without OS (Direct Hardware Execution)" contrast methodology, and curricular visual benchmarks.
                             </p>
                         </div>
 
@@ -559,11 +595,27 @@
                                 <span>Advanced Agentic Coding</span>
                             </div>
                             <p class="credit-desc">
-                                Collaborative pair programming, software engineering, client-side architectural implementation, reactive virtual hardware models (VirtualCPU, VirtualMMU, VirtualBus, ProcessManager), algorithmic solvers with pixel-precise Gantt chart engines, 18-concept interactive classroom workbench sandboxes, automated grading engines, zero-CORS bundling, and full 18-suite, 749-test automated continuous integration battery.
+                                Collaborative pair programming, software engineering, reactive virtual hardware models (VirtualCPU, VirtualMMU, VirtualBus, ProcessManager), 19 algorithmic solvers with step-by-step plot controls, 18-concept Classroom sandboxes, 100-problem Test Centre with verified answer keys, OS Builder Quest &amp; Capstone Studio integration, native Dark/Light theme &amp; accessibility engineering, 27-asset offline PWA packaging, zero-CORS bundling, and automated CI verification (955 checks).
                             </p>
                         </div>
 
-                        <!-- Credit Card 3: Technologies & Tools -->
+                        <!-- Credit Card 3: Visual Theme Design & Layout -->
+                        <div class="credit-card theme-card">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
+                                <div class="credit-icon">🎨</div>
+                                <span class="credit-badge blue-badge">Visual Theme &amp; Layout</span>
+                            </div>
+                            <h4 class="credit-name">L. K. M. Prem Chand &amp; Claude Code</h4>
+                            <div class="credit-role">Visual Theme Design, Typography &amp; Layout Refinement</div>
+                            <div class="credit-affiliation">
+                                <span>UI/UX Redesign &amp; Accessibility</span>
+                            </div>
+                            <p class="credit-desc">
+                                Visual theme design and layout refinement, including the light high-contrast academic palette, Atkinson Hyperlegible Next/Mono typography, left sidebar navigation shell, Workshop timing diagram &amp; comparison tables, focused Test Centre layout, input validation guardrails, and WCAG AA readability improvements.
+                            </p>
+                        </div>
+
+                        <!-- Credit Card 4: Technologies & Tools -->
                         <div class="credit-card tools-card">
                             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
                                 <div class="credit-icon">🛠️</div>
@@ -1273,6 +1325,12 @@
     </footer>
 
     <!-- Master Application Entrypoint (Standalone zero-CORS bundle works offline over file:// and http://) -->
+    <!-- Redesign proposal: re-maps colours the runtime draws inline, and keyboard/heading fixes. -->
+    <script src="js/ossim-reskin.js"></script>
+    <script defer src="js/ossim-shell.js"></script>
+    <script defer src="js/ossim-rooms.js"></script>
+    <script defer src="js/ossim-clean.js"></script>
+    <script defer src="js/ossim-a11y.js"></script>
     <script defer src="js/ossim_bundle.js"></script>
     <script defer src="js/pwa-register.js"></script>
 

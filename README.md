@@ -164,7 +164,7 @@ In addition to the 18 core domain suites, the release candidate validates 7 expl
 3. **Standalone Application Launch:** Validates web app manifest standalone display mode and orientation configurations.
 4. **Offline Reload & Execution:** When network access is severed (`navigator.onLine = false` / Airplane mode), the suite reloads and renders all 8 environments entirely from Cache Storage.
 5. **Offline Environment Navigation:** Seamless offline switching across all eight environments—(1) Home Hub, (2) Playground, (3) Classroom, (4) Workshop, (5) Test Centre, (6) OS Builder Quest, (7) Capstone Studio, and (8) Capstone Playground—operates without network fetch requests.
-6. **Cache Lifecycle & Version Upgrade:** Publishing an updated cache version (`ossim-pwa-v1.3.6`) activates via `skipWaiting()` and purges obsolete versions.
+6. **Cache Lifecycle & Version Upgrade:** Publishing an updated cache version (`ossim-pwa-v1.3.16`) activates via `skipWaiting()` and purges obsolete versions.
 7. **Origin-Level Cache Namespace Isolation:** Confirms that cache deletion exclusively purges caches matching the `ossim-pwa-` prefix, safeguarding unrelated applications hosted on the same domain/origin.
 
 8. **Independent Model-Level Regression Suite (`test_independent_audit_regression.mjs`):** 10/10 targeted edge-case checks (`OS-01` through `OS-13`) verifying MMU read-only protection faults, masked IRQ retention, idle CPU wakeup, trap register restoration, MLFQ higher-queue preemption, two-step Dining Philosophers deadlock/prevention, Producer-Consumer auto-wakeup, Banker's negative request rejection, process reparenting/reaping validation, async disk-write dirty bit clearing, and 100/100 Test Centre question completeness.
@@ -178,3 +178,13 @@ In addition to the 18 core domain suites, the release candidate validates 7 expl
 - **Curricular Foundation:** The syllabus of **23ELC211 Operating Systems**, B.Tech. Electrical and Computer Engineering, Department of Electrical and Electronics Engineering, Amrita Vishwa Vidyapeetham was used as the basic course to set the structure.
 - **Software Classification:** Publicly available, source-protected educational software distribution.
 - **License & Permitted Rights:** Licensed under the [OSSim Academic & Educational Evaluation License](LICENSE). Free for academic instruction, laboratory coursework, and self-study. Faculty may freely distribute unmodified offline bundles to enrolled students; institutions may host internal LMS/intranet mirrors; researchers may reproduce simulation metrics and figures with scholarly attribution.
+
+
+## Visual Theme & Recent UI Refinements (v1.3.14)
+- **Visual Theme Design & Layout Credits:** L. K. M. Prem Chand & Claude Code
+- Light/Dark theme switch (native high-contrast dark mode + Atkinson Hyperlegible Next/Mono light mode)
+- Text scaling toggle (`A−` / `A` / `A+`), collapsible sidebar / Classroom topic list / Test Centre filters
+- Workshop step-by-step plot controls (`Reset`, `Prev`, `Next`, `Auto-Play`, `Full Plot`)
+- Keyboard shortcuts (`Ctrl+B`/`Cmd+B`, `←`/`→` in Test Centre, `Space` in Workshop step-by-step plot)
+- Verified answer-key fixes in `ChallengePoolData.js` and `SOLUTIONS_MANUAL.md` (Q12, Q28, Q64, Q91, Q93)
+- Disk head-at-`0` fix (`AlgorithmSimView.js`) and dedicated Sync/Deadlocks protocol cards (`ClassroomProtocols.js`)

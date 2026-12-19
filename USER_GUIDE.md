@@ -178,7 +178,7 @@ Directly integrated into the Tier 1 Hardware Pipeline Deck, the **Dual-Storage M
 | **Wear & Degradation Model** | Mechanical bearing wear and head crash vulnerability. | Silicon oxide layer tunneling breakdown; wear leveling and Write Amplification Factor ($\text{WAF} = \frac{\text{Flash Writes}}{\text{Host Writes}}$). |
 
 - **Live Interactive Controls on The Playground Deck:**
-  - `[💽 Switch to Solid-State NVMe SSD]` / `[⚡ Switch to Mechanical HDD]`: Instant toggle between media monitors.
+  - `[⚡ Switch to NVMe SSD]` / `[💽 Switch to Mechanical HDD]`: Instant toggle between media monitors.
   - *Mechanical HDD Monitor:* Real-time spindle RPM, seek distance in cylinders, head positioning animation, and sector read/write head active status.
   - *Solid-State NVMe SSD Monitor:* 16-block NAND Flash grid (Green = Free, Amber = Valid Page, Red = Invalid/Stale Page), real-time WAF gauge, Host vs Flash write counters, and live TRIM garbage collection indicator.
 
@@ -275,7 +275,7 @@ To eliminate undergraduate "abstraction shock"—where students struggle to visu
 - **Interactive Operation:**
   - *Execution Paradigm Switcher:* **"Without OS (Bare-Metal)"** vs **"With OS (Protected Dual-Mode)"**.
   - *Application Selection:* **App A: Sensor Math (Function Call & Argument Passing)** vs **App B: Display Buffer (Nested Function Call & Hardware Out)**.
-  - *Controls:* `[⏯ Step Instruction]`, `[▶ Run / Trace All]`, `[⚡ Trigger Hardware Interrupt]`, and `[🔄 Reset Execution]`.
+  - *Controls:* `[▶️ Step Single Instruction]`, `[⚡ Run to Completion]`, `[🚨 Trigger Hardware Timer Interrupt]`, and `[🔄 Reset Execution]`.
 - **Machine-Level Code Disassembly with Hex Memory Addresses:**
   - Displays actual hexadecimal code addresses for every instruction (e.g. `0x00401000: mov eax, [0x00403000]`, `0x00401005: push eax`, `0x00401006: call 0x00401020`, `0x0040100B: add esp, 4`, `0x00401020: push ebp`, `0x00401021: mov ebp, esp`, `0x0040102C: ret`).
   - Active instruction is highlighted in real time as the Program Counter (`PC`) advances.
@@ -376,8 +376,8 @@ To eliminate undergraduate "abstraction shock"—where students struggle to visu
     - *Infeasibility Proof:* Total workload demand by $t=6\text{ ms}$ is $4 + 5 = 9\text{ ms} > 6\text{ ms}$ available CPU capacity. Cumulative load $U = \frac{4}{5} + \frac{5}{6} + \frac{6}{8} = 238.3\% > 100\%$. Proves mathematical impossibility of meeting all deadlines under any scheduling algorithm.
 - **Interactive Controls:**
   - `[⏯ Step Forward (t+1)]`: Advances simulation time step-by-step ($t=0 \to 22$ or $t=0 \to 15$).
-  - `[⏮ Step Backward (t-1)]`: Steps backward to inspect historical scheduler decisions.
-  - `[🔄 Reset Simulation]`: Restores time to $t=0$.
+  - `[◀ Step Back (t-1)]`: Steps backward to inspect historical scheduler decisions.
+  - `[🔄 Reset]`: Restores time to $t=0$.
 - **Visual Aid & Live Metrics:**
   - *Dynamic Gantt Chart:* Time-scaled process execution blocks with live animated time needle. Under the Unschedulable workload, red overdue execution blocks and deadline markers ($\blacktriangledown D(T_1)=5\text{ms}, \blacktriangledown D(T_2)=6\text{ms}, \blacktriangledown D(T_3)=8\text{ms}$) explicitly highlight deadline violations.
   - *Deadline Miss Callout Banner:* Dynamically appears at $t \ge 6\text{ ms}$ detailing how $T_2$ missed its hard deadline by $+3\text{ ms}$.
@@ -446,7 +446,7 @@ To eliminate undergraduate "abstraction shock"—where students struggle to visu
   - *Safety Sequence Derivation:* Computes the vector equation:
     $$\text{Need}_i \le \text{Work} \implies \text{Work}' = \text{Work} + \text{Allocation}_i$$
     Deriving the canonical safe execution sequence $\langle P_0 \rightarrow P_2 \rightarrow P_3 \rightarrow P_4 \rightarrow P_1 \rangle$.
-  - *Resource Request & Preemption Controls:* `[Simulate Safe Request]`, `[Trigger Deadlock / Circular Wait]`, `[Preempt Process & Recover]`.
+  - *Resource Request & Preemption Controls:* `[🧮 Evaluate Banker's Safe State]`, `[⚠️ Induce Circular Wait Deadlock]`, `[⚡ Preempt Resource R2 (Break Cycle)]`.
 
 #### 13. 💾 Memory Management & MMU / TLB Paging (Silberschatz Ch 8)
 - **Pedagogical Significance:** Architectural translation of virtual addresses to physical memory addresses via hardware Memory Management Units (MMU), multi-level page tables, and Translation Lookaside Buffers (TLB).

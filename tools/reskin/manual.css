@@ -1,0 +1,221 @@
+/* ---------------------------------------------------------------------------
+   Hand-written rules for the "Datasheet" redesign (appended to css/redesign.css).
+   Palette: paper #F2F4F1 · ink #17212B · secondary #4A5560 · hairline #D3DAD4
+            action blue #2356C2 · fault red #BE3427 · success #0E7C66
+   Type:    Atkinson Hyperlegible Next / Mono (SIL OFL 1.1, self-hosted in /fonts for offline use)
+   --------------------------------------------------------------------------- */
+
+@font-face {
+    font-family: 'Atkinson Hyperlegible Next';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('../fonts/atkinson-next-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Atkinson Hyperlegible Next';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('../fonts/atkinson-next-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Atkinson Hyperlegible Mono';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('../fonts/atkinson-mono-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Atkinson Hyperlegible Mono';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('../fonts/atkinson-mono-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---- Design tokens (same names as the original theme, new values) ---- */
+:root {
+    --primary: #2356C2;
+    --primary-light: #2356C2;
+    --primary-dark: #173E91;
+    --accent: #7A4F08;            /* amber, darkened so it also reads as text */
+    --accent-light: #784805;
+    --success: #0E7C66;
+    --success-light: #E6F3EF;
+    --danger: #BE3427;
+    --danger-light: #FBEDEB;
+    --warning: #A8690A;
+    --warning-light: #FBF1DE;
+    --info: #2356C2;
+    --info-light: #E3E9F6;
+
+    --bg-main: #F2F4F1;
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #E8ECE8;
+    --bg-input: #FFFFFF;
+    --border-color: #D3DAD4;
+
+    --text-primary: #17212B;
+    --text-secondary: #4A5560;
+    --text-muted: #545F69;
+    --text-dark: #17212B;
+
+    --font-sans: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Atkinson Hyperlegible Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --shadow-sm: 0 1px 2px rgba(23, 33, 43, 0.06);
+    --shadow-md: 0 2px 6px rgba(23, 33, 43, 0.08);
+    --shadow-lg: 0 8px 24px rgba(23, 33, 43, 0.12);
+
+    /* One colour per process, used everywhere a process appears */
+    --p-color-0: #2356C2;
+    --p-color-1: #0E7C66;
+    --p-color-2: #9A6009;
+    --p-color-3: #7B3FA0;
+    --p-color-4: #BE3427;
+    --p-color-5: #0F7C8C;
+    --p-color-6: #8A6D00;
+    --p-color-7: #B0306A;
+
+    color-scheme: light;
+}
+
+html, body {
+    background: #F2F4F1;
+    color: #17212B;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+code, pre, kbd, samp, .mono { font-family: var(--font-mono); }
+
+/* ---- Header: a quiet paper bar instead of the navy gradient ---- */
+header.app-header {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #D3DAD4 !important;
+    box-shadow: none !important;
+}
+.header-top-bar .tool-title {
+    color: #17212B !important;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+.header-top-bar .brand-logo {
+    background: #17212B !important;
+    color: #FFFFFF !important;
+}
+.header-bottom-bar,
+.header-bottom-bar .inst-divider { color: #4A5560 !important; }
+
+.nav-tabs {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #D3DAD4 !important;
+    border-radius: 0 !important;
+}
+.nav-tab-btn {
+    color: #4A5560 !important;
+    border-radius: 6px 6px 0 0 !important;
+    border-bottom: 3px solid transparent !important;
+    font-weight: 600;
+}
+.nav-tab-btn:hover { color: #17212B !important; background: #E8ECE8 !important; }
+.nav-tab-btn.active {
+    background: #17212B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    border-bottom-color: #2356C2 !important;
+}
+
+/* Header action buttons: outline style, ink on paper */
+.btn-header-dashboard,
+.btn-header-sync,
+.btn-header-docs {
+    background: #FFFFFF !important;
+    color: #17212B !important;
+    border: 1px solid #B9C2BB !important;
+}
+.btn-header-dashboard:hover,
+.btn-header-sync:hover,
+.btn-header-docs:hover { background: #E8ECE8 !important; border-color: #17212B !important; }
+
+/* Audit fix: at 1280 px the ribbon overflowed by 21 px and every page scrolled sideways.
+   Let the ribbon wrap instead of forcing one line. */
+.header-ribbon-row {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    row-gap: 0.35rem;
+}
+.nav-tabs { flex-wrap: wrap !important; min-width: 0; justify-content: center; }
+.header-actions { flex-wrap: wrap; justify-content: center; }
+
+/* ---- Visible focus everywhere (keyboard users) ---- */
+:focus-visible {
+    outline: 2.5px solid #2356C2 !important;
+    outline-offset: 2px !important;
+}
+
+/* ---- Form controls read as paper ---- */
+input, select, textarea {
+    background-color: #FFFFFF;
+    color: #17212B;
+    border-color: #B9C2BB;
+}
+::placeholder { color: #545F69; opacity: 1; }
+
+/* Selection and scrollbars */
+::selection { background: #E3E9F6; color: #17212B; }
+* { scrollbar-color: #B9C2BB transparent; }
+
+/* Links: one blue */
+a { color: #2356C2; }
+a:hover { color: #173E91; }
+
+/* Workshop sub-navigation used --primary-dark as a dark surface */
+.algo-subnav { background: #FFFFFF !important; border-bottom: 1px solid #D3DAD4 !important; }
+.algo-subnav .algo-tab-btn { color: #4A5560; }
+.algo-subnav .algo-tab-btn.active { color: #FFFFFF; }
+
+/* Home hero title: gradient-clipped white text becomes plain ink */
+.home-hero-title {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #17212B !important;
+    color: #17212B !important;
+}
+
+/* Workshop topics: wrap on desktop so all six are visible (the original scrolled sideways) */
+html:not(.mobile-layout) .algo-subnav { flex-wrap: wrap; overflow-x: visible; }
+
+/* Mobile Workshop: the "Switch Simulation Lab" / "Close" hint is drawn with ::after on the blue active tab */
+html.mobile-layout .algo-subnav:not(.open-drawer) .algo-tab-btn.active::after,
+html.mobile-layout .algo-subnav.open-drawer .algo-tab-btn.active::after,
+.algo-subnav:not(.open-drawer) .algo-tab-btn.active::after,
+.algo-subnav.open-drawer .algo-tab-btn.active::after {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* PID badge in the Playground dock: translucent chip that takes its parent's text colour */
+.dock-pid { color: inherit !important; background: rgba(23, 33, 43, 0.08) !important; }
+.dock-app-btn.active .dock-pid, .dock-item.active .dock-pid { background: rgba(23, 33, 43, 0.32) !important; }
+
+/* Text on solid fills whose background comes from a different class than the text colour.
+   The original design used white text on all of these; the re-mapped fills are dark enough for white. */
+.tl-bar:not(.idle-bar), .gantt-block, .btn-editor-run, .btn-danger, .btn-recover { color: #FFFFFF !important; }
+.btn-editor-run { background: #0E7C66 !important; border-color: #0E7C66 !important; }
+.btn-editor-run:hover { background: #0A6453 !important; }
+.btn-danger { background: #B4231A !important; border-color: #B4231A !important; }
+.btn-recover { background: #0E7C66 !important; border-color: #0E7C66 !important; }
+/* Playground X-ray: the bundle paints this badge with a solid inline red when the MMU is bypassed. */
+#xray-emat-val[style*="background"] { color: #FFFFFF !important; }

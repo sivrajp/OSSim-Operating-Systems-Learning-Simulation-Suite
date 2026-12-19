@@ -1,0 +1,1098 @@
+/*
+ * OSSim redesign: plain presentation layer (loaded last; pairs with js/ossim-clean.js).
+ * One typeface, one level of boxes, one action colour. Red is for faults and destructive actions only.
+ */
+
+/* ------------------------------------------------------------------ type and controls */
+.ossim-noicon { display: none !important; }
+body, body *:not(code):not(pre) { text-transform: none !important; }
+body button, body select { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif !important; }
+#app-viewport *, [id*="modal"] * { letter-spacing: normal !important; text-shadow: none !important; }
+#app-viewport *:not(:focus-visible), header.app-header *:not(:focus-visible) { box-shadow: none !important; }
+#app-viewport [style*="drop-shadow"] { filter: none !important; }
+.ossim-math { white-space: nowrap; }
+.ossim-math :is(sub, sup) { font-size: .75em; line-height: 0; }
+
+/* Small print is raised to 13px */
+:is(#app-viewport, [id*="modal"]) :is(p, li, td, th, label, summary, button, select, span, div, strong, em, b)[style*="font-size: 0.6"],
+:is(#app-viewport, [id*="modal"]) :is(p, li, td, th, label, summary, button, select, span, div, strong, em, b)[style*="font-size: 0.7"],
+#app-viewport :is(.doc-btn, .badge) { font-size: 13px !important; line-height: 1.5 !important; }
+
+/* Buttons: blue acts, ink is the selected or second solid, the rest are outlined */
+#app-viewport :is(button.doc-btn, .btn-editor-action, .btn-compass-nav, .btn-compass-step-up, .btn-compass-step-down) { border-radius: 6px !important; min-height: 40px; padding: 0 14px !important; font-weight: 600 !important; font-size: 14px !important; }
+button:is([style*="background: rgb(14, 124, 102)"], [style*="background: rgb(154, 96, 9)"], [style*="background: rgb(123, 63, 160)"], [style*="background: rgb(176, 48, 106)"], [style*="background: rgb(15, 110, 140)"],
+ [style*="background-color: rgb(14, 124, 102)"], [style*="background-color: rgb(154, 96, 9)"], [style*="background-color: rgb(123, 63, 160)"]) { background: var(--sh-ink) !important; border-color: var(--sh-ink) !important; color: #FFFFFF !important; }
+button[style*="background: rgb(190, 52, 39)"] { background: var(--sh-card) !important; border: 1px solid #A0291E !important; color: #A0291E !important; }
+button[style*="background: rgb(190, 52, 39)"] * { color: #A0291E !important; }
+#app-viewport :is(.btn-editor-action, .btn-compass-nav, .btn-compass-step-up, .btn-compass-step-down) { background: var(--sh-card) !important; color: var(--sh-ink) !important; border: 1px solid var(--sh-line2) !important; }
+#app-viewport .btn-editor-action { white-space: nowrap; }
+#app-viewport .btn-editor-action:is(#btn-l2-run-tests, #btn-l3-verify, #btn-l4-stress) { background: var(--sh-blue) !important; color: #FFFFFF !important; border-color: var(--sh-blue) !important; }
+#app-viewport .btn-compass-nav:disabled { color: var(--sh-sub) !important; background: transparent !important; opacity: 1 !important; border-color: var(--sh-line) !important; }
+#app-viewport .badge { border: 0 !important; border-radius: 4px !important; padding: 2px 8px !important; font-weight: 600 !important; }
+
+/* One level of boxes: white cards on paper; areas inside a card are tinted, not outlined */
+#app-viewport .xray-card { background: var(--sh-card) !important; border: 1px solid var(--sh-line) !important; border-radius: 8px !important; }
+#app-viewport .xray-card .xray-card { border: 0 !important; border-top: 1px solid var(--sh-line) !important; border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+#app-viewport .xray-card div[style*="background: rgb(242, 244, 241)"] { border-color: transparent !important; border-radius: 6px !important; }
+#app-viewport .xray-title { font-size: 18px !important; font-weight: 700 !important; color: var(--sh-ink) !important; }
+#app-viewport .xray-card-header { border-bottom: 0 !important; }
+
+/* ------------------------------------------------------------------ home */
+#tab-view-home .home-quickstart-section { display: none !important; }   /* the same four links as "New here?" above it */
+#tab-view-home :is(.home-docs-section, .home-modules-section, .home-credits-section, .home-syllabus-strip) { background: none !important; border: 0 !important; padding: 0 !important; margin: 32px 0 0 !important; }
+#tab-view-home :is(.doc-badge-pill, .credits-pill, .card-tier-badge, .doc-card-top, .credit-badge, .card-header) { display: none !important; }
+#tab-view-home :is(.section-heading, .credits-header) { text-align: left !important; display: block !important; margin: 0 0 16px !important; }
+#tab-view-home .home-subtab-panel :is(h2, .section-heading h2, .credits-header h2, .credits-header h3, .syllabus-header) { font-size: 22px !important; font-weight: 700 !important; line-height: 1.25; margin: 0 0 6px !important; text-align: left !important; justify-content: flex-start !important; color: var(--sh-ink) !important; }
+#tab-view-home .home-subtab-panel :is(p, li) { font-size: 15px !important; line-height: 1.55 !important; color: var(--sh-ink2) !important; }
+#tab-view-home :is(.home-docs-grid, .home-cards-grid) { display: block !important; border-top: 1px solid var(--sh-ink); margin-top: 16px !important; }
+#tab-view-home :is(.home-doc-card, .home-big-card) { display: grid !important; grid-template-columns: minmax(0, 1fr) 200px; gap: 8px 40px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--sh-line) !important; border-radius: 0 !important; padding: 24px 0 !important; transform: none !important; min-height: 0 !important; }
+#tab-view-home :is(.home-doc-card, .home-big-card)::before, #tab-view-home :is(.home-doc-card, .home-big-card)::after { display: none !important; }
+#tab-view-home :is(.doc-card-body, .card-body) { padding: 0 !important; max-width: 720px; display: block !important; }
+#tab-view-home :is(.doc-card-title, .card-title) { font-size: 18px !important; margin: 0 0 4px !important; color: var(--sh-ink) !important; }
+#tab-view-home :is(.doc-card-subtitle, .card-subtitle) { font-size: 14px !important; font-weight: 400 !important; color: var(--sh-sub) !important; margin: 0 0 10px !important; }
+#tab-view-home :is(.doc-card-footer, .card-footer) { padding: 0 !important; margin: 0 !important; border: 0 !important; }
+#tab-view-home :is(.doc-card-btn, .card-action-btn) { width: 100%; min-height: 44px; background: var(--sh-card) !important; color: var(--sh-ink) !important; border: 1px solid var(--sh-ink) !important; border-radius: 6px !important; font-size: 15px !important; font-weight: 600 !important; white-space: normal; padding: 8px 12px !important; }
+#tab-view-home :is(.doc-card-btn, .card-action-btn):hover { background: var(--sh-ink) !important; color: #FFFFFF !important; }
+#tab-view-home .card-features-list { margin: 12px 0 0 !important; padding: 0 !important; list-style: none; display: grid !important; gap: 4px !important; }
+#tab-view-home .card-features-list li { display: block !important; font-size: 14px !important; }
+#tab-view-home .solver-verification-note { background: none !important; border: 0 !important; padding: 0 !important; margin-top: 8px !important; font-size: 14px !important; color: var(--sh-sub) !important; }
+#tab-view-home .credits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 32px !important; border-top: 1px solid var(--sh-ink); padding-top: 20px; }
+#tab-view-home .credit-card { background: none !important; border: 0 !important; padding: 0 !important; transform: none !important; }
+#tab-view-home .credit-role { color: var(--sh-sub) !important; font-weight: 400 !important; font-size: 14px !important; }
+#tab-view-home .tool-tag { background: none !important; border: 0 !important; padding: 0 !important; font-family: inherit !important; font-size: 14px !important; display: block; color: var(--sh-ink2) !important; }
+#tab-view-home .credit-tools-list { display: block !important; }
+#tab-view-home .ossim-home-facts { font-family: inherit !important; font-size: 15px !important; }
+
+/* ------------------------------------------------------------------ playground */
+.ossim-panels { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--sh-line2); margin: 8px 0 12px; flex-shrink: 0; }
+.ossim-panels button { border: 0; background: none; padding: 0 14px; min-height: 44px; font-size: 15px; color: var(--sh-sub); border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.ossim-panels button:hover { color: var(--sh-ink); }
+.ossim-panels button[aria-pressed="true"] { color: var(--sh-ink); font-weight: 700; border-bottom-color: var(--sh-blue); }
+.xray-pane[data-show="scheduler"] > [data-panel]:not([data-panel="scheduler"]),
+.xray-pane[data-show="cpu"] > [data-panel]:not([data-panel="cpu"]),
+.xray-pane[data-show="memory"] > [data-panel]:not([data-panel="memory"]) { display: none !important; }
+
+#tab-view-desktop .xray-pane { padding: 20px 24px 40px !important; min-width: 0; overflow-x: hidden !important; background: var(--sh-ground) !important; }
+#tab-view-desktop .xray-pane .xray-card { padding: 18px 20px !important; min-width: 0; }
+html:not(.mobile-layout) #tab-view-desktop .desktop-pane { flex: 0 0 34% !important; min-width: 320px; padding: 20px 16px !important; border-right: 1px solid var(--sh-line) !important; }
+#tab-view-desktop .dock-app-btn { min-height: 44px; }
+#tab-view-desktop .desktop-app-stage { border-color: var(--sh-line) !important; border-radius: 8px !important; }
+#tab-view-desktop .btn-standby-launch { border: 1px solid var(--sh-line2) !important; border-radius: 6px !important; }
+#tab-view-desktop .btn-standby-launch * { color: var(--sh-ink) !important; }
+
+#tab-view-desktop .pipeline-card > .xray-card-header { display: grid !important; grid-template-columns: 1fr auto; gap: 12px 16px !important; align-items: center; padding: 0 0 14px !important; }
+#tab-view-desktop .pipeline-card .pipe-mode-bar { grid-column: 1 / -1; grid-row: 2; display: flex !important; flex-wrap: wrap !important; gap: 6px !important; background: none !important; border: 0 !important; padding: 0 !important; overflow: visible !important; }
+#tab-view-desktop .pipeline-card .pipeline-mode-toggles { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0 !important; border: 1px solid var(--sh-line2) !important; border-radius: 6px; overflow: hidden; background: var(--sh-card) !important; padding: 0 !important; }
+#tab-view-desktop .pipeline-card .pipeline-mode-toggles button { border: 0 !important; border-radius: 0 !important; white-space: nowrap; }
+#tab-view-desktop .pipeline-card .pipeline-playback-bar { grid-column: 1 / -1; display: flex !important; flex-wrap: wrap; gap: 6px !important; background: none !important; border: 0 !important; padding: 0 !important; }
+#tab-view-desktop :is(.pipe-mode-btn, .pipe-ctrl-btn) { min-height: 36px !important; width: auto !important; padding: 0 12px !important; font-size: 14px !important; font-weight: 600 !important; background: var(--sh-card) !important; color: var(--sh-ink) !important; border: 1px solid var(--sh-line2) !important; border-radius: 6px !important; white-space: nowrap; }
+#tab-view-desktop .pipe-mode-btn.active { background: var(--sh-ink) !important; color: #FFFFFF !important; border-color: var(--sh-ink) !important; }
+#tab-view-desktop :is(#pipe-speed-sel, #sched-policy-sel) { min-height: 36px; font-size: 14px !important; background: var(--sh-card) !important; color: var(--sh-ink) !important; border: 1px solid var(--sh-line2) !important; border-radius: 6px; padding: 0 8px; max-width: 100%; }
+
+#tab-view-desktop .actor-ribbon { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--sh-line) !important; border-radius: 0 !important; padding: 12px 0 !important; margin: 0 !important; overflow: visible !important; }
+#tab-view-desktop .actor-arrow { display: none !important; }
+#tab-view-desktop .actor-box { background: none !important; border: 0 !important; border-left: 3px solid var(--sh-line) !important; border-radius: 0 !important; padding: 2px 10px !important; min-width: 0 !important; transform: none !important; }
+#tab-view-desktop .actor-box.active { border-left-color: var(--sh-blue) !important; }
+#tab-view-desktop .actor-text * { font-size: 13px !important; white-space: normal !important; overflow: visible !important; font-family: inherit !important; }
+
+#tab-view-desktop .pipeline-flow { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px !important; background: none !important; border: 0 !important; padding: 0 !important; overflow: visible !important; }
+#tab-view-desktop .pipeline-flow .pipe-arrow { display: none !important; }
+#tab-view-desktop .pipe-stage { min-width: 0 !important; width: auto !important; align-items: flex-start !important; text-align: left !important; padding: 10px 12px !important; background: var(--sh-ground) !important; border: 1px solid transparent !important; border-radius: 6px !important; transform: none !important; display: flex !important; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+#tab-view-desktop .pipe-stage.active { background: var(--sh-blue-tint) !important; border-color: var(--sh-blue) !important; }
+#tab-view-desktop .pipe-stage .stage-num { font-size: 13px !important; font-weight: 400 !important; color: var(--sh-sub) !important; }
+#tab-view-desktop .pipe-stage .stage-label { font-size: 14px !important; font-weight: 700 !important; color: var(--sh-ink) !important; text-align: left; white-space: normal !important; }
+#tab-view-desktop .pipe-stage .stage-sub { font-size: 13px !important; font-family: inherit !important; color: var(--sh-sub) !important; text-align: left; white-space: normal !important; }
+#tab-view-desktop .stage-narrative-card { background: none !important; border: 0 !important; border-top: 1px solid var(--sh-line) !important; border-radius: 0 !important; padding: 14px 0 0 !important; margin-top: 14px !important; }
+#tab-view-desktop .narrative-header { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 12px; }
+#tab-view-desktop .narrative-tag { background: none !important; border: 0 !important; padding: 0 !important; color: var(--sh-sub) !important; font-size: 14px !important; font-weight: 400 !important; white-space: nowrap; }
+#tab-view-desktop .narrative-action { font-size: 16px !important; font-weight: 700 !important; color: var(--sh-ink) !important; }
+#tab-view-desktop :is(.narrative-body, .meta-item, .narrative-contrast-box) { font-size: 14px !important; line-height: 1.55 !important; }
+#tab-view-desktop .narrative-meta-grid { grid-template-columns: 1fr 1fr !important; gap: 16px !important; background: none !important; border: 0 !important; padding: 8px 0 !important; }
+#tab-view-desktop .narrative-contrast-box { background: var(--sh-ground) !important; border: 0 !important; border-radius: 6px; padding: 10px 12px !important; color: var(--sh-ink2) !important; }
+#tab-view-desktop .narrative-contrast-box strong { color: var(--sh-ink) !important; }
+
+#tab-view-desktop .sched-granularity-callout { background: none !important; border: 0 !important; padding: 0 0 12px !important; font-size: 14px !important; line-height: 1.55 !important; }
+#tab-view-desktop .sched-granularity-callout strong { color: var(--sh-ink) !important; }
+#tab-view-desktop .queue-matrix-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; }
+#tab-view-desktop .queue-col { background: var(--sh-ground) !important; border: 0 !important; border-radius: 6px !important; padding: 12px !important; min-width: 0; }
+#tab-view-desktop .queue-col-header { flex-wrap: wrap; gap: 4px 8px; border: 0 !important; }
+#tab-view-desktop .queue-col-header * { font-size: 14px !important; background: none !important; border: 0 !important; color: var(--sh-ink) !important; padding: 0 !important; }
+#tab-view-desktop .empty-slot-msg { font-size: 14px !important; font-style: normal !important; text-align: left !important; padding: 8px 0 !important; }
+#tab-view-desktop .sched-telemetry-bar { display: flex; flex-wrap: wrap; gap: 6px 24px !important; background: none !important; border: 0 !important; padding: 12px 0 0 !important; font-size: 14px !important; }
+#tab-view-desktop .xray-middle-row { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+#tab-view-desktop .registers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px 20px !important; background: none !important; border: 0 !important; padding: 0 !important; }
+#tab-view-desktop .reg-box { background: none !important; border: 0 !important; border-top: 1px solid var(--sh-line) !important; border-radius: 0 !important; padding: 8px 0 0 !important; }
+#tab-view-desktop .reg-name { font-size: 13px !important; color: var(--sh-sub) !important; font-weight: 400 !important; }
+#tab-view-desktop .reg-val { font-size: 15px !important; color: var(--sh-ink) !important; }
+#tab-view-desktop .ram-meta { display: flex; flex-wrap: wrap; gap: 6px 18px !important; font-size: 13px !important; padding: 0 0 12px !important; }
+#tab-view-desktop .ram-frames-grid { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; gap: 4px !important; padding: 0 !important; background: none !important; border: 0 !important; max-height: none !important; }
+#tab-view-desktop .ram-frame { aspect-ratio: auto !important; height: 34px !important; min-width: 0 !important; font-size: 12px !important; border-radius: 3px !important; padding: 0 2px !important; overflow: hidden; transform: none !important; }
+#tab-view-desktop .ram-inspector-box { background: none !important; border: 0 !important; border-top: 1px solid var(--sh-line) !important; border-radius: 0 !important; padding: 14px 0 0 !important; margin-top: 16px !important; }
+#tab-view-desktop .inspector-header { display: flex; justify-content: flex-start; gap: 12px; border: 0 !important; }
+#tab-view-desktop .inspector-badge { background: none !important; border: 0 !important; padding: 0 !important; font-size: 15px !important; color: var(--sh-ink) !important; }
+#tab-view-desktop .inspector-title { font-size: 15px !important; font-weight: 400 !important; }
+#tab-view-desktop .inspector-grid { background: none !important; border: 0 !important; padding: 4px 0 !important; font-size: 14px !important; }
+
+/* ------------------------------------------------------------------ classroom */
+html:not(.mobile-layout) #tab-view-workbench .classroom-sidebar-header > div { display: none !important; }
+html:not(.mobile-layout) #tab-view-workbench .classroom-sidebar-header > div:nth-child(2) { display: block !important; font-size: 18px !important; color: var(--sh-ink) !important; }
+html:not(.mobile-layout) #tab-view-workbench .classroom-sidebar-header { padding: 24px 20px 8px !important; border: 0 !important; background: none !important; }
+#tab-view-workbench .classroom-nav-item { align-items: baseline !important; gap: 12px !important; padding: 9px 12px !important; border: 0 !important; border-radius: 6px !important; }
+#tab-view-workbench .classroom-nav-num { background: none !important; border: 0 !important; padding: 0 !important; min-width: 2ch !important; width: auto !important; height: auto !important; text-align: right; font-size: 14px !important; font-weight: 400 !important; color: var(--sh-sub) !important; }
+#tab-view-workbench .classroom-nav-item.active .classroom-nav-num { color: #FFFFFF !important; }
+#tab-view-workbench .classroom-nav-content > :nth-child(n+2), #tab-view-workbench .classroom-nav-content > :first-child > :nth-child(n+2) { display: none !important; }
+#tab-view-workbench .classroom-nav-content * { font-size: 15px !important; font-weight: 400 !important; line-height: 1.35 !important; }
+#tab-view-workbench .classroom-nav-item.active .classroom-nav-content * { font-weight: 700 !important; }
+#tab-view-workbench .classroom-stage { padding: 24px 32px 48px !important; gap: 16px !important; }
+#tab-view-workbench .classroom-stage > * { max-width: 1080px; width: 100%; margin: 0 !important; box-sizing: border-box; flex-shrink: 0; }
+#tab-view-workbench .curricular-thread-strip { display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: baseline; justify-content: flex-start !important; gap: 4px 16px !important; background: none !important; border: 0 !important; padding: 0 !important; }
+#tab-view-workbench .curricular-thread-strip span { color: var(--sh-sub) !important; font-weight: 400 !important; font-size: 14px !important; }
+#tab-view-workbench .curricular-thread-btn { background: none !important; border: 0 !important; padding: 0 !important; margin-right: 12px; color: var(--sh-blue) !important; text-decoration: underline; text-underline-offset: 2px; font-size: 15px !important; font-weight: 400 !important; min-height: 28px; }
+#tab-view-workbench .curricular-thread-btn * { color: inherit !important; font-size: inherit !important; }
+#tab-view-workbench .concept-completion-checklist { background: none !important; border: 0 !important; border-top: 1px solid var(--sh-line) !important; border-bottom: 1px solid var(--sh-line) !important; border-radius: 0 !important; padding: 10px 0 !important; }
+#tab-view-workbench .concept-completion-checklist > div { border: 0 !important; padding: 0 !important; margin: 0 !important; }
+#tab-view-workbench .concept-completion-checklist * { background: none !important; border: 0 !important; padding: 0 !important; color: var(--sh-sub) !important; font-size: 14px !important; font-weight: 400 !important; }
+#tab-view-workbench #chk-completion-status, #tab-view-workbench #chk-completion-status * { color: var(--sh-ink) !important; font-weight: 700 !important; }
+#app-viewport :is(.guided-protocol-card, .analogy-card) { background: var(--sh-card) !important; border: 1px solid var(--sh-line) !important; border-radius: 8px !important; overflow: hidden; }
+#app-viewport :is(.guided-protocol-card, .analogy-card) > summary { background: none !important; border: 0 !important; padding: 12px 20px !important; min-height: 24px; display: flex !important; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: center; }
+#app-viewport :is(.guided-protocol-card, .analogy-card) > summary * { background: none !important; border: 0 !important; padding: 0 !important; color: var(--sh-ink) !important; font-size: 15px !important; white-space: normal !important; }
+#app-viewport :is(.guided-protocol-card, .analogy-card) > summary > :last-child, #app-viewport :is(.guided-protocol-card, .analogy-card) > summary > :last-child * { color: var(--sh-sub) !important; font-weight: 400 !important; font-size: 14px !important; }
+#app-viewport :is(.guided-protocol-card, .analogy-card) > summary > :last-child > :last-child:not(:first-child), #app-viewport summary .protocol-toggle-hint { color: var(--sh-blue) !important; text-decoration: underline; text-underline-offset: 2px; }
+#tab-view-workbench .pedagogical-feedback-card { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+#tab-view-workbench .pedagogical-feedback-card > div:first-child * { font-size: 16px !important; color: var(--sh-ink) !important; }
+#tab-view-workbench .pedagogical-feedback-card > div:last-child { gap: 24px !important; font-size: 14px !important; line-height: 1.55 !important; }
+#tab-view-workbench .pedagogical-feedback-card strong { color: var(--sh-ink) !important; }
+#tab-view-workbench .classroom-stage > .xray-card { padding: 24px !important; }
+#tab-view-workbench .aid-desc { background: none !important; border: 0 !important; padding: 0 !important; font-size: 15px !important; line-height: 1.55 !important; margin: 0 0 16px !important; max-width: 80ch; }
+
+/* ------------------------------------------------------------------ workshop */
+.ossim-folded { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; visibility: hidden !important; padding: 0 !important; border: 0 !important; }
+.ossim-more { align-self: flex-start; min-height: 44px; padding: 0 18px; background: var(--sh-card); color: var(--sh-ink); border: 1px solid var(--sh-ink); border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ossim-more[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------------ quest */
+#tab-view-quest .quest-level-deck { background: none !important; border: 0 !important; padding: 0 !important; }
+#tab-view-quest .ossim-lv { justify-content: start; text-align: left; width: 100%; }
+#tab-view-quest .quest-level-card { align-items: stretch !important; justify-content: flex-start !important; }
+#tab-view-quest .quest-level-context-bar { background: none !important; border: 0 !important; padding: 0 !important; }
+#tab-view-quest .quest-level-context-text { font-size: 15px !important; line-height: 1.55 !important; max-width: 90ch; }
+#tab-view-quest .quest-level-context-pill { display: none !important; }
+#tab-view-quest :is(.quest-badge-num, .badge-coverage, [class*="level-tag"], [class*="level-badge"]) { background: none !important; border: 0 !important; padding: 0 !important; color: var(--sh-sub) !important; font-size: 14px !important; font-weight: 400 !important; }
+#tab-view-quest .badge-coverage, #tab-view-quest .badge-coverage * { color: var(--sh-ink2) !important; }
+#tab-view-quest .guidance-callout-box { background: none !important; border: 0 !important; padding: 0 !important; font-size: 15px !important; line-height: 1.55 !important; color: var(--sh-ink2) !important; }
+#tab-view-quest :is(.l2-code-textarea, .l3-code-textarea, .l4-code-textarea) { width: 100% !important; box-sizing: border-box !important; display: block; min-height: 340px; font-size: 14px !important; line-height: 1.55 !important; }
+#tab-view-quest .quest-nav-item[data-locked="true"] { color: var(--sh-sub) !important; opacity: 1 !important; }
+#tab-view-quest table { width: 100%; border-collapse: collapse; background: var(--sh-card); }
+#tab-view-quest table :is(th, td) { text-align: left !important; padding: 10px 14px !important; border-bottom: 1px solid var(--sh-line); font-size: 14px; }
+
+/* ------------------------------------------------------------------ capstone rooms */
+:is(#tab-view-capstone > .capstone-wrapper, #tab-view-capstone-playground > .capstone-playground-wrapper) { padding: 32px 48px 64px !important; max-width: 1200px; }
+:is(.capstone-header, .playground-header) { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+:is(.capstone-header, .playground-header) h1 { font-size: 34px !important; line-height: 1.15 !important; }
+:is(.capstone-header, .playground-header) h1 ~ span, :is(.capstone-header, .playground-header) h1 span { display: none !important; }
+:is(.capstone-header, .playground-header) > div:last-child { background: none !important; border: 0 !important; padding: 0 !important; margin-top: 12px !important; font-size: 14px !important; }
+.capstone-header > div:last-child span { color: var(--sh-sub) !important; font-weight: 400 !important; }
+:is(.capstone-header, .playground-header) button { min-height: 44px; background: var(--sh-card) !important; color: var(--sh-ink) !important; border: 1px solid var(--sh-ink) !important; border-radius: 6px !important; font-size: 15px !important; font-weight: 600 !important; }
+.capstone-level-selector { background: none !important; border: 0 !important; padding: 0 !important; }
+.capstone-level-btn { border-radius: 6px !important; padding: 12px 14px !important; justify-content: flex-start !important; }
+.capstone-level-btn > div:first-child { display: none !important; }
+.capstone-level-btn > div:nth-child(2) { font-size: 16px !important; font-weight: 700 !important; }
+.capstone-level-btn > div:nth-child(3) { font-size: 13px !important; line-height: 1.4 !important; white-space: normal !important; overflow: visible !important; color: var(--sh-sub) !important; text-align: left; }
+.capstone-level-btn.active { background: var(--sh-blue-tint) !important; }
+.capstone-app-card { border: 1px solid var(--sh-line2) !important; border-radius: 6px !important; padding: 14px 16px !important; transform: none !important; align-items: flex-start !important; }
+.capstone-app-card.active-app { border: 2px solid var(--sh-blue) !important; padding: 13px 15px !important; background: var(--sh-blue-tint) !important; }
+.capstone-app-card * { white-space: normal !important; overflow: visible !important; }
+.capstone-app-card > div:last-child > div:first-child { flex-wrap: wrap; font-size: 16px; }
+.capstone-app-card > div:last-child > div:first-child > :last-child { background: none !important; border: 0 !important; padding: 0 !important; color: var(--sh-sub) !important; font-weight: 400 !important; }
+.capstone-app-card > div:last-child > div:nth-child(2) { color: var(--sh-ink) !important; font-weight: 400 !important; font-size: 14px !important; }
+.capstone-app-card > div:last-child > div:nth-child(3) { color: var(--sh-sub) !important; }
+.capstone-quests-container > div:first-child { background: none !important; border: 0 !important; padding: 0 !important; }
+.capstone-quests-container > div:first-child > div:last-child { background: none !important; border: 0 !important; color: var(--sh-sub) !important; }
+.active-app-context-bar { background: none !important; border: 0 !important; padding: 0 !important; }
+.active-app-context-bar :not(button) { background: none !important; border: 0 !important; padding-left: 0 !important; color: var(--sh-ink2) !important; font-weight: 400 !important; font-size: 14px !important; }
+#tab-view-capstone .capstone-quest-subnav { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px !important; overflow: visible !important; background: none !important; border: 0 !important; padding: 0 !important; }
+#tab-view-capstone .capstone-quest-tab-btn { width: 100%; min-height: 44px; text-align: left; justify-content: flex-start !important; white-space: normal !important; font-size: 14px !important; font-weight: 600 !important; border-radius: 6px !important; opacity: 1 !important; }
+#tab-view-capstone .capstone-quest-tab-btn.locked { background: none !important; color: var(--sh-sub) !important; border: 1px solid var(--sh-line) !important; font-weight: 400 !important; }
+#tab-view-capstone .capstone-quest-tab-btn.locked::after { content: "Locked"; margin-left: auto; padding-left: 8px; font-size: 13px; }
+.capstone-quest-stage { border-radius: 8px !important; }
+.standby-blank-state { border: 1px solid var(--sh-line) !important; border-radius: 8px !important; padding: 40px !important; align-items: flex-start !important; text-align: left !important; }
+.standby-blank-state > div { justify-content: flex-start !important; text-align: left !important; }
+.standby-blank-state > div > div:first-child:not(:only-child) { background: none !important; border: 0 !important; padding: 0 !important; align-self: flex-start !important; font-size: 15px !important; }
+.standby-blank-state h2 { font-size: 24px !important; }
+
+/* ------------------------------------------------------------------ dialogs */
+[id*="modal"] > div { border-width: 1px !important; border-color: var(--sh-line2) !important; border-radius: 10px !important; }
+[id*="modal"], [id*="modal"] > div { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+/* ------------------------------------------------------------------ small screens */
+html.mobile-layout #tab-view-home :is(.home-doc-card, .home-big-card) { grid-template-columns: 1fr; gap: 16px; }
+html.mobile-layout #tab-view-home .credits-grid { grid-template-columns: 1fr !important; }
+html.mobile-layout :is(#tab-view-capstone > .capstone-wrapper, #tab-view-capstone-playground > .capstone-playground-wrapper) { padding: 24px 16px 48px !important; }
+html.mobile-layout #tab-view-desktop .xray-pane { padding: 16px !important; }
+html.mobile-layout #tab-view-desktop :is(.actor-ribbon, .pipeline-flow) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px !important; }
+html.mobile-layout #tab-view-desktop .registers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.mobile-layout #tab-view-workbench .classroom-stage { padding: 16px !important; }
+@media (max-width: 640px) {
+    #tab-view-desktop .pipeline-card > .xray-card-header { grid-template-columns: minmax(0, 1fr); }
+    #tab-view-desktop .pipeline-card .pipe-mode-bar { grid-row: auto; }
+    #tab-view-desktop :is(.queue-matrix-grid, .narrative-meta-grid) { grid-template-columns: minmax(0, 1fr) !important; }
+    #tab-view-desktop .ram-frame { font-size: 11px !important; }
+    .standby-blank-state { padding: 20px !important; }
+}
+
+/* ------------------------------------------------------------------ motion: only in answer to a person's action */
+@media (prefers-reduced-motion: no-preference) {
+    .ossim-panels button, .ossim-more, #app-viewport button { transition: background-color .12s ease-out, color .12s ease-out, border-color .12s ease-out; }
+    #app-viewport details[open] > summary ~ * { animation: ossim-open .16s ease-out; }
+}
+@keyframes ossim-open { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ------------------------------------------------------------------ corrections */
+#tab-view-desktop .xray-pane[data-show="scheduler"] > [data-panel]:not([data-panel="scheduler"]),
+#tab-view-desktop .xray-pane[data-show="cpu"] > [data-panel]:not([data-panel="cpu"]),
+#tab-view-desktop .xray-pane[data-show="memory"] > [data-panel]:not([data-panel="memory"]) { display: none !important; }
+#tab-view-quest :is(div:has(> .btn-editor-action), div:has(> div > .btn-editor-action)) { display: flex; flex-wrap: wrap !important; gap: 8px !important; height: auto !important; }
+html.mobile-layout #tab-view-workbench .classroom-stage > .xray-card, html.mobile-layout #tab-view-workbench .classroom-stage > .xray-card > div { overflow-x: auto !important; max-width: 100%; }
+html.mobile-layout #tab-view-workbench .classroom-stage div[style*="display: flex"] { flex-wrap: wrap !important; }
+html.mobile-layout #tab-view-workbench .ossim-math { white-space: normal; }
+html.mobile-layout :is(.capstone-quest-stage, .capstone-quest-stage > div) { overflow-x: auto; max-width: 100%; box-sizing: border-box; }
+html.mobile-layout .capstone-quest-stage { padding: 16px !important; }
+html.mobile-layout .capstone-quest-stage > div:first-child { flex-wrap: wrap !important; }
+html.mobile-layout #tab-view-quest .vga-line { white-space: pre-wrap !important; }
+@media (max-width: 640px) { #tab-view-desktop .ram-frames-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+html:not(.mobile-layout) header.app-header .header-bottom-bar > span:not(.offline-status-pill) { display: none !important; }
+/* Long code scrolls inside its own panel. */
+#tab-view-quest :is(.l5-code-pane, .l5-code-block) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+#tab-view-quest .l5-code-block { align-self: stretch; overflow: auto; }
+#workbench-terminal-card .terminal-body { min-width: 0; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+html.mobile-layout #tab-view-capstone .l2-split-view { grid-template-columns: minmax(0, 1fr) !important; }
+html.mobile-layout #tab-view-capstone .l2-test-pane { overflow-x: auto !important; }
+@media (max-width: 640px) { #tab-view-desktop .ram-frame { overflow-wrap: anywhere; white-space: normal; font-size: 11px; } }
+html.mobile-layout #tab-view-challenge [id^="options-group-"] label { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+html.mobile-layout #tab-view-challenge [id^="options-group-"] label > * { min-width: 0; white-space: normal; }
+html.mobile-layout #tab-view-quest :is(div, header):has(> .vga-ind), html.mobile-layout #tab-view-quest div:has(> div > .vga-ind) { flex-wrap: wrap !important; height: auto !important; }
+/* Badges earned: plain labels, not coloured pills. */
+#tab-view-quest .l2-pill, .card-tier-badge { background: none !important; border: 0 !important; padding: 0 !important; color: var(--ink-2, #4A5560) !important; text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ==================================================================
+   Visual polish fixes (Dec 19 integration)
+   - Test Centre: prevent divider line crossing "Topic" heading & add card top spacing
+   - Quest & Capstone Studio: avoid 5+1 / 3+1 orphan rows on desktop
+   - Playground: strengthen inactive dock app label contrast
+   ================================================================== */
+.ossim-topics > span:first-child {
+    position: relative;
+    z-index: 1;
+    display: block;
+    background: transparent !important;
+    border-top: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 12px !important;
+    margin-bottom: 10px !important;
+}
+.ossim-topics > span:first-child::before,
+.ossim-topics > span:first-child::after {
+    content: none !important;
+    display: none !important;
+}
+.ossim-topics > div:not(.ossim-tc-tools):first-of-type {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+html.ossim-tc-paged #chal-questions-container > .xray-card {
+    padding-top: 10px !important;
+}
+html.ossim-tc-paged #chal-questions-container > .xray-card > div:nth-child(2) {
+    padding-top: 4px !important;
+}
+
+@media (min-width: 1025px) {
+    #tab-view-quest .quest-level-cards,
+    #tab-view-quest .quest-levels-grid,
+    #tab-view-capstone .capstone-level-grid,
+    #tab-view-capstone .capstone-levels-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    #tab-view-capstone .capstone-app-grid,
+    #tab-view-capstone .capstone-apps-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+}
+
+#tab-view-desktop .dock-app-btn:not(.active),
+#tab-view-desktop .dock-app-btn:not(.active) span {
+    color: #2B3644 !important;
+}
+
+
+/* ==================================================================
+   User-requested refinements & 7 UX enhancements (Dec 19 v2)
+   - Native Dark Mode tokens (redesign.css disabled & inline styles restored in JS)
+   - Hamburger / icon toggles for sidebar, Classroom topics & Test Centre filters
+   - Fixed Test Centre filter alignment (toggle sits outside div.ossim-tc)
+   - Font-size reading density toggle (A- / Reset / A+)
+   - Breadcrumb strip in Classroom & Capstone
+   - Inline completion checkmarks & empty-state guidance
+   - Workshop step-by-step plot toolbar
+   - Clean @media print stylesheet
+   ================================================================== */
+
+/* Sidebar utility controls (Theme + Font Size + Hide Menu icon) */
+.ossim-side-controls {
+    grid-row: 4;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--sh-line);
+}
+.ossim-side-util-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.ossim-util-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-height: 34px;
+    padding: 5px 10px;
+    border: 1px solid var(--sh-line2);
+    border-radius: 6px;
+    background: var(--sh-card);
+    color: var(--sh-ink);
+    font: 600 12.5px/1.2 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.ossim-util-btn:hover {
+    border-color: var(--sh-blue);
+    color: var(--sh-blue);
+}
+.ossim-icon-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    border: 1px solid var(--sh-line2);
+    border-radius: 6px;
+    background: var(--sh-card);
+    color: var(--sh-ink);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.ossim-icon-toggle:hover {
+    border-color: var(--sh-blue);
+    color: var(--sh-blue);
+}
+.ossim-font-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.ossim-font-group button {
+    min-width: 32px;
+    height: 30px;
+    padding: 0 7px;
+    border: 1px solid var(--sh-line2);
+    border-radius: 5px;
+    background: var(--sh-card);
+    color: var(--sh-ink);
+    font: 600 12px/1 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+    cursor: pointer;
+}
+.ossim-font-group button:hover {
+    border-color: var(--sh-blue);
+    color: var(--sh-blue);
+}
+
+/* Floating hamburger button to bring back hidden left sidebar */
+.ossim-side-restore-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 260;
+    display: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+html:not(.mobile-layout).ossim-side-hidden body {
+    padding-left: 0 !important;
+}
+html:not(.mobile-layout).ossim-side-hidden header.app-header {
+    display: none !important;
+}
+html:not(.mobile-layout).ossim-side-hidden .ossim-side-restore-btn {
+    display: inline-flex !important;
+}
+html:not(.mobile-layout).ossim-side-hidden #app-viewport {
+    padding-left: 48px !important;
+}
+html.mobile-layout .ossim-side-controls,
+html.mobile-layout .ossim-side-restore-btn {
+    display: none !important;
+}
+
+/* Minimal top bar for Classroom & Test Centre panel toggles + Breadcrumb */
+.ossim-subbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0 8px 0;
+    margin: 0 0 8px 0;
+    flex-wrap: wrap;
+}
+.ossim-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--sh-sub);
+}
+.ossim-breadcrumb a,
+.ossim-breadcrumb button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--sh-blue);
+    font: 600 13px/1.2 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.ossim-breadcrumb .sep {
+    opacity: 0.55;
+}
+
+/* Classroom topic list hide/show (default visible) */
+html:not(.mobile-layout).ossim-cls-hidden #tab-view-workbench .classroom-sidebar,
+html:not(.mobile-layout).ossim-cls-hidden #tab-view-workbench .workbench-sidebar,
+html:not(.mobile-layout).ossim-cls-hidden #tab-view-workbench .wb-sidebar {
+    display: none !important;
+}
+html:not(.mobile-layout).ossim-cls-hidden #tab-view-workbench .classroom-layout,
+html:not(.mobile-layout).ossim-cls-hidden #tab-view-workbench .workbench-layout,
+html:not(.mobile-layout).ossim-cls-hidden #tab-view-workbench .wb-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Test Centre: clean non-overlapping 2-col layout + balanced right side */
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc {
+    display: grid !important;
+    grid-template-columns: minmax(240px, 270px) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto 1fr !important;
+    column-gap: 36px !important;
+    row-gap: 12px !important;
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 0 28px 32px 24px !important;
+    box-sizing: border-box !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    position: static !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > div.ossim-topics {
+    grid-column: 1 !important;
+    grid-row: 2 / span 3 !important;
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    margin: 4px 0 0 0 !important;
+    padding: 0 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-qline {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: end !important;
+    margin: 0 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > #chal-questions-container {
+    grid-column: 2 !important;
+    grid-row: 2 / span 2 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-qnav {
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+    margin-top: 8px !important;
+    align-self: start !important;
+}
+html:not(.mobile-layout) #chal-questions-container > .xray-card > div:nth-child(3) {
+    max-width: 82ch !important;
+}
+html:not(.mobile-layout) .ossim-topics > span:first-child {
+    display: block !important;
+    position: static !important;
+    margin: 8px 0 6px 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+html:not(.mobile-layout) .ossim-topics > .btn-topic-filter {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    margin: 0 !important;
+    position: static !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+}
+html:not(.mobile-layout).ossim-tc-filter-hidden #tab-view-challenge > div.ossim-tc {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 1040px !important;
+}
+html:not(.mobile-layout).ossim-tc-filter-hidden #tab-view-challenge > div.ossim-tc > .ossim-tc-intro,
+html:not(.mobile-layout).ossim-tc-filter-hidden #tab-view-challenge > div.ossim-tc > div.ossim-topics,
+html:not(.mobile-layout).ossim-tc-filter-hidden #tab-view-challenge > div.ossim-tc > div:not(.ossim-qline):not(#chal-questions-container):not(.ossim-qnav) {
+    display: none !important;
+}
+html:not(.mobile-layout).ossim-tc-filter-hidden #tab-view-challenge > div.ossim-tc > .ossim-qline,
+html:not(.mobile-layout).ossim-tc-filter-hidden #tab-view-challenge > div.ossim-tc > #chal-questions-container,
+html:not(.mobile-layout).ossim-tc-filter-hidden #tab-view-challenge > div.ossim-tc > .ossim-qnav {
+    grid-column: 1 !important;
+}
+
+/* Inline completion checkmark */
+.ossim-done-tick {
+    display: inline-block;
+    margin-left: 6px;
+    color: #0E7C66;
+    font-weight: 800;
+    font-size: 13px;
+}
+html[data-theme="dark"] .ossim-done-tick {
+    color: #34D399;
+}
+
+/* Capstone Studio section titles for Levels vs Applications */
+.capstone-section-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--sh-sub);
+    margin: 4px 0 -2px 2px;
+}
+
+/* Workshop Step-by-Step Plot Toolbar */
+.ossim-step-plot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin: 8px 0 10px 0;
+    background: var(--sh-card);
+    border: 1px solid var(--sh-line);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--sh-ink2);
+}
+.ossim-step-plot-bar button {
+    padding: 5px 10px;
+    border: 1px solid var(--sh-line2);
+    border-radius: 6px;
+    background: var(--sh-ground);
+    color: var(--sh-ink);
+    font: 600 12px/1.2 var(--font-sans, 'Atkinson Hyperlegible Next', system-ui, sans-serif);
+    cursor: pointer;
+}
+.ossim-step-plot-bar button:hover:not(:disabled) {
+    border-color: var(--sh-blue);
+    color: var(--sh-blue);
+}
+.ossim-step-plot-bar button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.ossim-step-status {
+    margin-left: auto;
+    font-family: var(--font-mono, 'Atkinson Hyperlegible Mono', monospace);
+    font-size: 12px;
+    color: var(--sh-sub);
+}
+
+/* Font-size reading density scaling (A- / Normal / A+) */
+html[data-font-scale="sm"] #app-viewport { font-size: 14.5px; }
+html[data-font-scale="lg"] #app-viewport { font-size: 18px; }
+html[data-font-scale="xl"] #app-viewport { font-size: 19.5px; }
+
+/* Native Dark Mode tokens (original dark CSS + inline styles stay untouched!) */
+html[data-theme="dark"] {
+    --sh-ink: #F1F5F9;
+    --sh-ink2: #E2E8F0;
+    --sh-sub: #CBD5E1;
+    --sh-muted: #94A3B8;
+    --sh-line: #2A3B4F;
+    --sh-line2: #3B4F68;
+    --sh-ground: #0B1220;
+    --sh-card: #111C2D;
+    --sh-blue: #60A5FA;
+    --sh-blue-dark: #3B82F6;
+    --sh-blue-tint: #17253B;
+    color-scheme: dark;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] #app-viewport {
+    background: #0B1220 !important;
+    color: #F1F5F9 !important;
+}
+html[data-theme="dark"] header.app-header {
+    background: #0E1726 !important;
+    border-right-color: #2A3B4F !important;
+}
+html[data-theme="dark"] .header-top-bar .brand-logo {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='3' fill='none' stroke='%23F1F5F9' stroke-width='2'/%3E%3Cpath d='M6 19h4l2-10 3 14 2-8h5' fill='none' stroke='%2360A5FA' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat !important;
+}
+html[data-theme="dark"] .nav-tab-btn:hover,
+html[data-theme="dark"] .header-actions button:hover {
+    background: #1A273B !important;
+}
+html[data-theme="dark"] .nav-tab-btn.active {
+    background: #2356C2 !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="dark"] .ossim-home,
+html[data-theme="dark"] .ossim-home-hero,
+html[data-theme="dark"] .ossim-home-path {
+    color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .ossim-home-resume {
+    background: #111C2D !important;
+    border-color: #2A3B4F !important;
+    color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .ossim-home-resume p,
+html[data-theme="dark"] .ossim-home-facts,
+html[data-theme="dark"] .ossim-home-path li span {
+    color: #CBD5E1 !important;
+}
+html[data-theme="dark"] .ossim-timing figure,
+html[data-theme="dark"] .ossim-table-wrap,
+html[data-theme="dark"] .ossim-disk-fig,
+html[data-theme="dark"] .ossim-empty,
+html[data-theme="dark"] .ossim-step-plot-bar,
+html[data-theme="dark"] #table-cpu-procs {
+    background: #111C2D !important;
+    border-color: #2A3B4F !important;
+    color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .ossim-t th,
+html[data-theme="dark"] .ossim-t td,
+html[data-theme="dark"] #table-cpu-procs th,
+html[data-theme="dark"] #table-cpu-procs td {
+    color: #F1F5F9 !important;
+    border-color: #2A3B4F !important;
+}
+html[data-theme="dark"] #table-cpu-procs .ossim-res {
+    background: #162235 !important;
+}
+html[data-theme="dark"] #algo-pane-content.ossim-cpu #sel-cpu-algo,
+html[data-theme="dark"] #algo-pane-content.ossim-cpu #inp-rr-quantum,
+html[data-theme="dark"] #table-cpu-procs input {
+    background: #0B1220 !important;
+    color: #F1F5F9 !important;
+    border-color: #3B4F68 !important;
+}
+html[data-theme="dark"] #btn-compare-cpu-algos,
+html[data-theme="dark"] .ossim-btn-outline,
+html[data-theme="dark"] #chal-questions-container .btn-toggle-sol {
+    background: #111C2D !important;
+    color: #F1F5F9 !important;
+    border-color: #60A5FA !important;
+}
+html[data-theme="dark"] #chal-questions-container [id^="options-group-"] > label,
+html[data-theme="dark"] #chal-questions-container .quiz-solution-box {
+    background: #111C2D !important;
+    border-color: #3B4F68 !important;
+    color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .ossim-topics .btn-topic-filter,
+html[data-theme="dark"] .ossim-tc-intro,
+html[data-theme="dark"] .ossim-qline {
+    color: #E2E8F0 !important;
+}
+html[data-theme="dark"] .ossim-topics .btn-topic-filter.active {
+    background: #17253B !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="dark"] .ossim-rowbtn {
+    color: #93C5FD !important;
+}
+html[data-theme="dark"] .ossim-btn-link {
+    color: #60A5FA !important;
+}
+html[data-theme="dark"] .app-global-footer {
+    background: #0E1726 !important;
+    border-top-color: #2A3B4F !important;
+    color: #94A3B8 !important;
+}
+
+/* Print-friendly stylesheet */
+
+/* Fix active buttons that used var(--sh-ink) background in light mode (avoids white-on-white in dark mode) */
+html[data-theme="dark"] #tab-view-desktop .pipe-mode-btn.active,
+html[data-theme="dark"] #tab-view-desktop .dock-app-btn.active,
+html[data-theme="dark"] #tab-view-desktop .pipe-ctrl-btn.active,
+html[data-theme="dark"] #tab-view-desktop .btn-active,
+html[data-theme="dark"] #tab-view-quest .quest-track-btn.active,
+html[data-theme="dark"] #tab-view-quest .quest-nav-item.active,
+html[data-theme="dark"] #tab-view-workbench .classroom-nav-item.active,
+html[data-theme="dark"] #tab-view-home :is(.doc-card-btn, .card-action-btn):hover,
+html[data-theme="dark"] #tab-view-capstone .capstone-level-btn.active,
+html[data-theme="dark"] #tab-view-capstone .capstone-quest-tab-btn.active,
+html[data-theme="dark"] .nav-tab-btn.active {
+    background: #2356C2 !important;
+    color: #FFFFFF !important;
+    border-color: #60A5FA !important;
+}
+html[data-theme="dark"] #tab-view-desktop .dock-app-btn:not(.active),
+html[data-theme="dark"] #tab-view-desktop .dock-app-btn:not(.active) span,
+html[data-theme="dark"] #tab-view-desktop .dock-app-btn:not(.active) div {
+    color: #E2E8F0 !important;
+}
+html[data-theme="dark"] #tab-view-desktop .dock-app-btn.active span,
+html[data-theme="dark"] #tab-view-desktop .dock-app-btn.active div,
+html[data-theme="dark"] #tab-view-quest .quest-track-btn.active span,
+html[data-theme="dark"] #tab-view-workbench .classroom-nav-item.active span {
+    color: #FFFFFF !important;
+}
+
+/* ==================================================================
+   Round 2 Polish Fixes (Dec 19)
+   - Working A- / A / A+ scaling via CSS zoom on #app-viewport
+   - Single-row .ossim-subbar (eliminates Test Centre top blank space)
+   - Playground Scheduler buttons + policy dropdown on ONE horizontal line
+   - Active font-scale button highlight
+   ================================================================== */
+html[data-font-scale="sm"] #app-viewport { zoom: 0.9; font-size: initial; }
+html[data-font-scale="md"] #app-viewport { zoom: 1; font-size: initial; }
+html[data-font-scale="lg"] #app-viewport { zoom: 1.12; font-size: initial; }
+html[data-font-scale="xl"] #app-viewport { zoom: 1.24; font-size: initial; }
+
+.ossim-font-group button[aria-pressed="true"] {
+    background: var(--sh-blue) !important;
+    color: #FFFFFF !important;
+    border-color: var(--sh-blue) !important;
+}
+
+.ossim-subbar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 4px 0 6px 0 !important;
+    margin: 0 0 4px 0 !important;
+    min-height: 36px !important;
+}
+.ossim-subbar .ossim-breadcrumb {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    gap: 6px !important;
+}
+#tab-view-challenge {
+    padding-top: 8px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc {
+    padding-top: 4px !important;
+    row-gap: 8px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-qline {
+    align-self: start !important;
+    padding-top: 4px !important;
+}
+html:not(.mobile-layout) #chal-questions-container > .xray-card {
+    padding: 14px 18px !important;
+}
+
+/* Playground Scheduler: Standard View, Detailed View, and Policy dropdown on ONE line */
+#tab-view-desktop .scheduler-policy-controls {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+}
+#tab-view-desktop .sched-view-mode-bar {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+}
+#tab-view-desktop .sched-view-mode-bar .pipe-mode-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+#tab-view-desktop #sched-policy-sel {
+    width: auto !important;
+    min-width: 150px !important;
+    max-width: 240px !important;
+    flex-shrink: 0 !important;
+}
+#tab-view-desktop .scheduler-deck-card > .xray-card-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+}
+
+/* High-specificity override so Test Centre / Classroom / Capstone subbars stay ONE crisp row */
+#tab-view-challenge > #ossim-tc-subbar,
+#tab-view-workbench > #ossim-cls-subbar,
+#tab-view-capstone > #ossim-cap-subbar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 0 0 8px 0 !important;
+    margin: 0 !important;
+    min-height: 36px !important;
+}
+#tab-view-challenge > #ossim-tc-subbar > .ossim-breadcrumb,
+#tab-view-workbench > #ossim-cls-subbar > .ossim-breadcrumb,
+#tab-view-capstone > #ossim-cap-subbar > .ossim-breadcrumb {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    gap: 6px !important;
+    width: auto !important;
+}
+#tab-view-challenge.active {
+    padding-top: 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc {
+    padding-top: 2px !important;
+    margin-top: 0 !important;
+    grid-template-rows: auto auto 1fr !important;
+    row-gap: 6px !important;
+}
+/* Compact horizontal Test Centre intro + progress bar spanning full width so Q pane moves up */
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 18px !important;
+    padding: 0 0 8px 0 !important;
+    border-bottom: 1px solid var(--sh-line) !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > h1 {
+    margin: 0 !important;
+    font-size: 24px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > p {
+    margin: 0 !important;
+    font-size: 14px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > .ossim-progress {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-left: auto !important;
+    white-space: nowrap !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > .ossim-progress > div:first-child {
+    gap: 6px !important;
+    font-size: 13.5px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > .ossim-progress .ossim-meter {
+    width: 90px !important;
+    flex-shrink: 0 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > .ossim-progress > p {
+    margin: 0 !important;
+    font-size: 13.5px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > div.ossim-topics {
+    grid-column: 1 !important;
+    grid-row: 2 / span 2 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-qline {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin: 0 !important;
+    padding-top: 2px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > #chal-questions-container {
+    grid-column: 2 !important;
+    grid-row: 2 / span 2 !important;
+    margin-top: 26px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-qnav {
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+}
+
+/* Slightly reduce Home headline font size for cleaner balance */
+.ossim-home .ossim-home-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem) !important;
+    line-height: 1.25 !important;
+}
+
+/* Keep Test Centre intro strictly left-aligned on ONE horizontal row & clear meter track */
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    gap: 14px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > h1,
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > p {
+    white-space: nowrap !important;
+    text-align: left !important;
+    flex-shrink: 0 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > .ossim-progress .ossim-meter {
+    background: #CBD5E1 !important;
+}
+html[data-theme="dark"] #tab-view-challenge > div.ossim-tc > .ossim-tc-intro > .ossim-progress .ossim-meter {
+    background: #334155 !important;
+}
+
+/* ==================================================================
+   Round 3 Fixes (Dec 19): Test Centre Q/Reasoning/Prev-Next overlap,
+   Dark/Light layout parity, and Hint/Reasoning button styling
+   ================================================================== */
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc {
+    display: grid !important;
+    grid-template-columns: minmax(240px, 270px) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto !important;
+    align-items: start !important;
+    row-gap: 10px !important;
+    column-gap: 32px !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-tc-intro {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > div.ossim-topics {
+    grid-column: 1 !important;
+    grid-row: 2 / span 3 !important;
+    align-self: start !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-qline {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > #chal-questions-container {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    position: static !important;
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+html:not(.mobile-layout) #tab-view-challenge > div.ossim-tc > .ossim-qnav {
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+    position: static !important;
+    margin: 12px 0 24px 0 !important;
+    padding-top: 8px !important;
+    align-self: start !important;
+    z-index: 1 !important;
+}
+/* Identical sizing in Light & Dark mode so zero content/button shift on theme toggle */
+html[data-theme="light"] #chal-questions-container .xray-card,
+html[data-theme="dark"] #chal-questions-container .xray-card {
+    padding: 14px 18px !important;
+    border-width: 1px !important;
+    box-sizing: border-box !important;
+}
+html[data-theme="light"] #chal-questions-container [id^="options-group-"] > label,
+html[data-theme="dark"] #chal-questions-container [id^="options-group-"] > label {
+    padding: 10px 14px !important;
+    border-width: 1px !important;
+    box-sizing: border-box !important;
+    min-height: 46px !important;
+    line-height: 1.4 !important;
+}
+#chal-questions-container .btn-toggle-hint {
+    background: #FFFBEB !important;
+    color: #92400E !important;
+    border: 1.5px solid #D97706 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    border-radius: 6px !important;
+}
+html[data-theme="dark"] #chal-questions-container .btn-toggle-hint {
+    background: #292014 !important;
+    color: #FCD34D !important;
+    border: 1.5px solid #D97706 !important;
+}
+#chal-questions-container .quiz-hint-box {
+    background: #FFFBEB !important;
+    color: #78350F !important;
+    border: 1px solid #FCD34D !important;
+    border-left: 3px solid #D97706 !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+}
+html[data-theme="dark"] #chal-questions-container .quiz-hint-box {
+    background: #1C1917 !important;
+    color: #FDE68A !important;
+    border-color: #92400E !important;
+    border-left-color: #D97706 !important;
+}
+
+/* Keep identical font family & metrics in Dark mode so zero layout shift on theme toggle */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #app-viewport,
+html[data-theme="dark"] #chal-questions-container {
+    font-family: 'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif !important;
+}
+html[data-theme="dark"] #tab-view-challenge > div.ossim-tc {
+    font-family: 'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif !important;
+}

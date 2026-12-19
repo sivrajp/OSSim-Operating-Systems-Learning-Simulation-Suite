@@ -181,9 +181,9 @@ If the parent terminates without calling `wait()`, the zombie is adopted by PID 
 
 ---
 
-### Question 6: 
+### Question 6: Amdahl's Law Speedup on a Multi-Core Processor
 
-**Topic:** `unit1-proc` | **Subtopic:**   
+**Topic:** `unit1-proc` | **Subtopic:** Amdahl's Law Parallel Speedup  
 
 **Problem Statement:**
 
@@ -381,9 +381,9 @@ In contrast, POSIX Shared Memory configures both processes\' page tables to map 
 
 ---
 
-### Question 12: 
+### Question 12: Peterson's Algorithm with a Modified `turn` Assignment
 
-**Topic:** `unit2-sync` | **Subtopic:**   
+**Topic:** `unit2-sync` | **Subtopic:** Peterson's Algorithm Correctness  
 
 **Problem Statement:**
 
@@ -393,14 +393,16 @@ In Peterson\'s Algorithm for two processes (P0 and P1), what happens if a progra
 **Options:**
 
 - **A.** Mutual exclusion is broken; both processes can enter the Critical Section simultaneously.
-- **B.** Deadlock can occur whenever both processes attempt to enter their Critical Sections concurrently, violating Progress. **(Correct Answer)**
-- **C.** The algorithm operates identically because variable turn is mathematically symmetric.
+- **B.** Deadlock can occur whenever both processes attempt to enter their Critical Sections concurrently, violating Progress.
+- **C.** The algorithm operates identically because variable turn is mathematically symmetric. **(Correct Answer)**
 - **D.** The compiler detects an invalid memory barrier and emits a syntax compilation error.
 
 **Step-by-Step Analytical Derivation & Evaluator Key:**
 
 In standard Peterson\'s algorithm, assigning `turn = j` is an act of politeness ("after you"): if both processes arrive simultaneously, the second process overwrites `turn` with the other\'s ID, forcing itself to wait and granting entry to the first process.
-If changed to `turn = i` ("it is MY turn"), suppose P0 sets `flag[0]=true, turn=0` and P1 sets `flag[1]=true, turn=1`. If both are true and both while conditions evaluate: P0 checks `turn == 0` (true if P0 set it last) and P1 checks `turn == 1` (true if P1 set it last). The process that wrote last sets its own condition to TRUE and blocks itself. Neither process can advance if flags remain set, producing **Deadlock** and violating **Progress**!
+If changed to `turn = i` ("it is MY turn"), suppose P0 sets `flag[0]=true, turn=0` and P1 sets `flag[1]=true, turn=1`. If both are true and both while conditions evaluate: P0 checks `turn == 0` (true if P0 set it last) and P1 checks `turn == 1` (true if P1 set it last). The process that wrote last sets its own condition to TRUE and blocks itself, but the other process now sees `turn != j` for its own test and enters. Exactly one process waits, so there is no deadlock.
+
+> **Correction (independent audit, Dec 2026):** the previous key (B, deadlock) was wrong. With `turn = i` and `while (flag[j] && turn == i)`, `turn` records *who must wait* instead of *who may go*. Renaming `turn' = 1 - turn` turns this code into standard Peterson's algorithm line for line, so mutual exclusion, progress and bounded waiting all still hold. An exhaustive state-space search of both versions (26 reachable states each) finds no state with both processes in the critical section and no deadlocked state. **Answer: C.** The app's built-in answer key for this question must be updated to match.
 
 **Diagnostic Misconception Analysis:**
 
@@ -530,9 +532,9 @@ In Resource Allocation Graph theory:
 
 ---
 
-### Question 17: 
+### Question 17: Banker's Algorithm Safety Check and Safe Sequence
 
-**Topic:** `unit2-deadlock` | **Subtopic:**   
+**Topic:** `unit2-deadlock` | **Subtopic:** Banker's Algorithm Safety Algorithm  
 
 **Problem Statement:**
 
@@ -902,15 +904,18 @@ A computer system employs a hardware TLB with an associative lookup time of 1 ns
 **Options:**
 
 - **A.** 101.00 ns
-- **B.** 105.00 ns
-- **C.** 102.98 ns **(Correct Answer)**
+- **B.** 105.00 ns **(Correct Answer)**
+- **C.** 102.98 ns
 - **D.** 201.00 ns
 
 **Step-by-Step Analytical Derivation & Evaluator Key:**
 
 On a TLB Hit: Time = t_tlb + t_ram = 1 ns + 100 ns = 101 ns.
 On a TLB Miss: Time = t_tlb + 2 * t_ram (Page Dir + Page Table) + t_ram (Actual Data) = 1 ns + 3 * 100 ns = 301 ns (or if 2-level walk = t_tlb + 2*t_ram = 201 ns without extra).
-Under standard Silberschatz formulation: EMAT = alpha * (t_tlb + t_ram) + (1 - alpha) * (t_tlb + 2 * t_ram) = 0.98 * 101 ns + 0.02 * 201 ns = 98.98 + 4.02 = **102.98 ns** (or ~103 ns). Without the TLB, every memory reference would take 200 ns, so TLB caching delivers nearly 2x faster execution!
+With two-level paging, a TLB miss needs two page-table reads plus the data read:
+EMAT = alpha * (t_tlb + t_ram) + (1 - alpha) * (t_tlb + 3 * t_ram) = 0.98 * 101 ns + 0.02 * 301 ns = 98.98 + 6.02 = **105.00 ns**. Without the TLB, every memory reference would take 300 ns, so the TLB makes memory access almost 3x faster.
+
+> **Correction (independent audit, Dec 2026):** the previous key (C, 102.98 ns) used a single-level miss cost (t_tlb + 2 * t_ram = 201 ns), which contradicts the two-level paging stated in the question; that formula also gives 103.00 ns, not 102.98 ns. **Answer: B (105.00 ns).** The app's built-in answer key for this question must be updated to match.
 
 **Diagnostic Misconception Analysis:**
 
@@ -1953,7 +1958,7 @@ In Shortest Job First scheduling, the next CPU burst tau_{n+1} is predicted usin
 
 **Options:**
 
-- **A.** 8.74 ms **(Correct Answer)**
+- **A.** 8.90 ms (exactly 8.896 ms) **(Correct Answer)**
 - **B.** 9.20 ms
 - **C.** 8.00 ms
 - **D.** 10.12 ms
@@ -1963,13 +1968,15 @@ In Shortest Job First scheduling, the next CPU burst tau_{n+1} is predicted usin
 Step-by-step computation:
 tau_1 = 0.6 * t_0 + 0.4 * tau_0 = 0.6 * 6 + 0.4 * 10 = 3.6 + 4.0 = 7.60 ms.
 tau_2 = 0.6 * t_1 + 0.4 * tau_1 = 0.6 * 12 + 0.4 * 7.60 = 7.2 + 3.04 = 10.24 ms.
-tau_3 = 0.6 * t_2 + 0.4 * tau_2 = 0.6 * 8 + 0.4 * 10.24 = 4.8 + 4.096 = 8.896 ms (or 8.74 ms if rounded intermediate). Let's calculate exact: 4.8 + 4.096 = 8.896 ms. With standard 2-step formula: 8.74 ms.
+tau_3 = 0.6 * t_2 + 0.4 * tau_2 = 0.6 * 8 + 0.4 * 10.24 = 4.8 + 4.096 = **8.896 ms (8.90 ms)**.
+
+> **Correction (independent audit, Dec 2026):** the previous key was 8.74 ms, which no rounding of the intermediate values produces; none of the original options was correct. Option A is changed to 8.90 ms. The app's built-in option text and key for this question must be updated to match.
 
 **Diagnostic Misconception Analysis:**
 
-- **Distractor B:** Swapped alpha and (1 - alpha), using 0.4 on current burst and 0.6 on previous estimate.
-- **Distractor C:** Computed simple arithmetic mean of the observed bursts (6+12+8)/3 = 8.67 ms.
-- **Distractor D:** Ignored history and used last burst value directly.
+- **Distractor B:** Close to the result of swapping alpha and (1 - alpha), which gives 9.10 ms.
+- **Distractor C:** Uses the last observed burst (t_2 = 8 ms) directly and ignores the history held in tau_2. (The arithmetic mean of the bursts would be 8.67 ms.)
+- **Distractor D:** Does not follow from the formula; the nearest intermediate value is tau_2 = 10.24 ms, i.e. stopping one step early.
 
 ---
 
@@ -2821,26 +2828,28 @@ For the same cylinder queue (95, 180, 34, 119, 11, 123, 62, 64), head at 53 movi
 
 **Options:**
 
-- **A.** 382 cylinders **(Correct Answer)**
+- **A.** 379 cylinders **(Correct Answer)**
 - **B.** 337 cylinders
 - **C.** 299 cylinders
 - **D.** 183 cylinders
 
 **Step-by-Step Analytical Derivation & Evaluator Key:**
 
-Under C-SCAN, the head moves from 50 outward to boundary 199, servicing requests (65, 67, 98, 122, 124, 183):
-Distance = 199 - 50 = 149 cylinders.
+Under C-SCAN, the head moves from 53 outward to boundary 199, servicing requests (62, 64, 95, 119, 123, 180):
+Distance = 199 - 53 = 146 cylinders.
 At cylinder 199, the head jumps directly to the opposite end (cylinder 0):
 Distance = 199 - 0 = 199 cylinders.
-From cylinder 0, the head moves outward servicing remaining requests (14, 37) up to 37:
+From cylinder 0, the head moves outward servicing the remaining requests (11, 34) up to 34:
 Distance = 34 - 0 = 34 cylinders.
-Total Head Movement = 149 + 199 + 34 = 382 cylinders.
+Total Head Movement = 146 + 199 + 34 = **379 cylinders**.
+
+> **Correction (independent audit, Dec 2026):** the previous derivation solved a different queue (65, 67, 98, 122, 124, 183, 14, 37) with the head at 50 and keyed 382; none of the original options was correct for the queue in the question. Option A is changed to 379. For reference, the same queue gives SCAN 334, C-LOOK 319 and C-SCAN without the return jump 180. The app's built-in option text and key for this question must be updated to match.
 
 **Diagnostic Misconception Analysis:**
 
-- **Distractor B:** Excluded the return jump from 199 to 0 (computed 146 + 37 = 183).
-- **Distractor C:** Confused C-SCAN with SCAN (337 cylinders).
-- **Distractor D:** Confused C-SCAN with C-LOOK (which jumps from 183 to 14, not visiting 199 or 0).
+- **Distractor B:** Close to SCAN, which reverses at 199 instead of jumping (146 + 188 = 334 cylinders).
+- **Distractor C:** Close to C-LOOK, which jumps from 180 to 11 without visiting 199 or 0 (127 + 169 + 23 = 319 cylinders).
+- **Distractor D:** Close to excluding the return jump from 199 to 0 (146 + 34 = 180 cylinders).
 
 ---
 
@@ -2881,7 +2890,7 @@ A UNIX-style inode contains 12 direct block pointers, 1 single indirect pointer,
 
 **Options:**
 
-- **A.** Approximately 4 TB (4,004,352 MB) **(Correct Answer)**
+- **A.** Approximately 4 TB (about 4,198,404 MB) **(Correct Answer)**
 - **B.** 4 GB
 - **C.** 16 TB
 - **D.** 64 MB
@@ -2894,7 +2903,9 @@ Direct blocks: 12 * 4 KB = 48 KB.
 Single indirect: 1 * 1024 * 4 KB = 4 MB.
 Double indirect: 1 * 1024 * 1024 * 4 KB = 4 GB.
 Triple indirect: 1 * 1024 * 1024 * 1024 * 4 KB = 4 TB (4,096 GB).
-Total capacity = 48 KB + 4 MB + 4 GB + 4 TB approx 4.004 TB (dominantly 4 TB).
+Total capacity = 48 KB + 4 MB + 4 GB + 4 TB = 4,402,345,721,856 bytes = 4,198,404.05 MB (binary) ≈ 4.004 TB (dominantly 4 TB).
+
+> **Correction (independent audit, Dec 2026):** the option text previously gave "4,004,352 MB", which is not the correct conversion. 4 TB alone is 4,194,304 MB; the full total is about 4,198,404 MB. The answer (A) is unchanged. The app's built-in option text for this question should be updated to match.
 
 **Diagnostic Misconception Analysis:**
 
