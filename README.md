@@ -87,7 +87,7 @@ OSSim Engineering Architecture
 └── 🚀 Standalone Distribution (This Repository)
     ├── index.html                          (Zero-dependency standalone entry point)
     ├── js/ossim_bundle.js                  (Production protected runtime bundle)
-    ├── css/                                (Responsive dark-mode stylesheets)
+    ├── css/                                (Responsive light & dark theme stylesheets)
     └── figures/                            (High-resolution UI visualizers)
 ```
 
@@ -160,7 +160,7 @@ OSSim maintains an automated, headless browser integration test harness executin
 ### 📱 Progressive Web App (PWA) & Offline Suite Verification
 In addition to the 18 core domain suites, the release candidate validates 7 explicit PWA lifecycle and offline scenarios:
 1. **Service Worker Registration:** `navigator.serviceWorker.register('./sw.js')` succeeds cleanly with active scope `./`.
-2. **Precache Asset Integrity:** All 15 precached assets (root `./` and `./index.html` entry points, `manifest.json`, `ossim_bundle.js`, `pwa-register.js`, 4 stylesheets, and 6 application icons) resolve successfully with HTTP 200 responses.
+2. **Precache Asset Integrity:** All 27 precached assets (root `./` and `./index.html` entry points, `manifest.json`, `ossim_bundle.js`, `pwa-register.js`, 5 redesign JS modules, 7 stylesheets, 4 self-hosted Atkinson Hyperlegible `.woff2` fonts, and 6 application icons) resolve successfully with HTTP 200 responses.
 3. **Standalone Application Launch:** Validates web app manifest standalone display mode and orientation configurations.
 4. **Offline Reload & Execution:** When network access is severed (`navigator.onLine = false` / Airplane mode), the suite reloads and renders all 8 environments entirely from Cache Storage.
 5. **Offline Environment Navigation:** Seamless offline switching across all eight environments—(1) Home Hub, (2) Playground, (3) Classroom, (4) Workshop, (5) Test Centre, (6) OS Builder Quest, (7) Capstone Studio, and (8) Capstone Playground—operates without network fetch requests.
@@ -173,18 +173,9 @@ In addition to the 18 core domain suites, the release candidate validates 7 expl
 
 ## 🏛️ Academic Foundation & Authorship
 
-- **Author, Creator & Designer:** Sivraj P.
-- **Co-Developer & Engineering Verification:** Antigravity (Google DeepMind)
+- **Author, Creator & Designer:** **Sivraj P.** — Concept, pedagogical architecture, eight-environment design (Living OS Desktop Playground, 18-Concept Classroom, 19-Solver Algorithmic Workshop, 100-Problem Test Centre, OS Builder Quest Levels 0–5, Capstone Studio, and Capstone Playground), syllabus problem sets, interactive hardware-pipeline model, and UX direction (Light/Dark theme switch, `A− / A / A+` text scaling, collapsible panels, Workshop step-by-step plot controls, Test Centre `Hint` & `Reasoning`, and keyboard shortcuts).
+- **AI Assistant & Co-Developer:** **Antigravity (Google DeepMind)** — Software engineering, reactive virtual hardware & kernel models, 19 algorithmic solvers with step-by-step plot controls, 18-concept Classroom sandboxes, 100-problem Test Centre with `Show Hint`/`Show Reasoning`, OS Builder Quest & Capstone Studio integration, native Light/Dark theme switch, `A− / A / A+` text scaling, collapsible panels, keyboard shortcuts, toast auto-dismiss, source-level fixes (Q12/Q28/Q64/Q91/Q93 in `ChallengePoolData.js`, disk head-at-`0` in `AlgorithmSimView.js`, Sync/Deadlocks protocol cards in `ClassroomProtocols.js`), 27-asset offline PWA packaging, zero-CORS bundling, and automated CI verification.
+- **Visual Theme Design & Layout Credits:** **L. K. M. Prem Chand & Claude Code** — Light high-contrast academic visual theme (`redesign.css`, `shell.css`, `clean.css`), Atkinson Hyperlegible Next/Mono typography, left sidebar navigation shell, Workshop timing diagram & comparison tables, focused Test Centre layout, frontend input validation guardrails, `pwa-register.js` `.scope`/mobile drawer fixes, WCAG AA readability improvements, and independent audit/documentation of Q12/Q28/Q64/Q91/Q93 in `SOLUTIONS_MANUAL.md`, the disk head-at-`0` bug, and the Sync/Deadlocks protocol mismatch.
 - **Curricular Foundation:** The syllabus of **23ELC211 Operating Systems**, B.Tech. Electrical and Computer Engineering, Department of Electrical and Electronics Engineering, Amrita Vishwa Vidyapeetham was used as the basic course to set the structure.
 - **Software Classification:** Publicly available, source-protected educational software distribution.
 - **License & Permitted Rights:** Licensed under the [OSSim Academic & Educational Evaluation License](LICENSE). Free for academic instruction, laboratory coursework, and self-study. Faculty may freely distribute unmodified offline bundles to enrolled students; institutions may host internal LMS/intranet mirrors; researchers may reproduce simulation metrics and figures with scholarly attribution.
-
-
-## Visual Theme & Recent UI Refinements (v1.3.14)
-- **Visual Theme Design & Layout Credits:** L. K. M. Prem Chand & Claude Code
-- Light/Dark theme switch (native high-contrast dark mode + Atkinson Hyperlegible Next/Mono light mode)
-- Text scaling toggle (`A−` / `A` / `A+`), collapsible sidebar / Classroom topic list / Test Centre filters
-- Workshop step-by-step plot controls (`Reset`, `Prev`, `Next`, `Auto-Play`, `Full Plot`)
-- Keyboard shortcuts (`Ctrl+B`/`Cmd+B`, `←`/`→` in Test Centre, `Space` in Workshop step-by-step plot)
-- Verified answer-key fixes in `ChallengePoolData.js` and `SOLUTIONS_MANUAL.md` (Q12, Q28, Q64, Q91, Q93)
-- Disk head-at-`0` fix (`AlgorithmSimView.js`) and dedicated Sync/Deadlocks protocol cards (`ClassroomProtocols.js`)
