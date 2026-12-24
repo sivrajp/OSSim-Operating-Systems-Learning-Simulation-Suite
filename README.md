@@ -164,7 +164,7 @@ In addition to the 18 core domain suites, the release candidate validates 7 expl
 3. **Standalone Application Launch:** Validates web app manifest standalone display mode and orientation configurations.
 4. **Offline Reload & Execution:** When network access is severed (`navigator.onLine = false` / Airplane mode), the suite reloads and renders all 8 environments entirely from Cache Storage.
 5. **Offline Environment Navigation:** Seamless offline switching across all eight environments—(1) Home Hub, (2) Playground, (3) Classroom, (4) Workshop, (5) Test Centre, (6) OS Builder Quest, (7) Capstone Studio, and (8) Capstone Playground—operates without network fetch requests.
-6. **Cache Lifecycle & Version Upgrade:** Publishing an updated cache version (`ossim-pwa-v1.3.18`) activates via `skipWaiting()` and purges obsolete versions.
+6. **Cache Lifecycle & Version Upgrade:** Publishing an updated cache version (`ossim-pwa-v1.3.19`) activates via `skipWaiting()` and purges obsolete versions.
 7. **Origin-Level Cache Namespace Isolation:** Confirms that cache deletion exclusively purges caches matching the `ossim-pwa-` prefix, safeguarding unrelated applications hosted on the same domain/origin.
 
 8. **Independent Model-Level Regression Suite (`test_independent_audit_regression.mjs`):** 10/10 targeted edge-case checks (`OS-01` through `OS-13`) verifying MMU read-only protection faults, masked IRQ retention, idle CPU wakeup, trap register restoration, MLFQ higher-queue preemption, two-step Dining Philosophers deadlock/prevention, Producer-Consumer auto-wakeup, Banker's negative request rejection, process reparenting/reaping validation, async disk-write dirty bit clearing, and 100/100 Test Centre question completeness.
@@ -179,3 +179,15 @@ In addition to the 18 core domain suites, the release candidate validates 7 expl
 - **Curricular Foundation:** The syllabus of **23ELC211 Operating Systems**, B.Tech. Electrical and Computer Engineering, Department of Electrical and Electronics Engineering, Amrita Vishwa Vidyapeetham was used as the basic course to set the structure.
 - **Software Classification:** Publicly available, source-protected educational software distribution.
 - **License & Permitted Rights:** Licensed under the [OSSim Academic & Educational Evaluation License](LICENSE). Free for academic instruction, laboratory coursework, and self-study. Faculty may freely distribute unmodified offline bundles to enrolled students; institutions may host internal LMS/intranet mirrors; researchers may reproduce simulation metrics and figures with scholarly attribution.
+
+
+---
+
+## 🛠️ Real-Kernel Companion Labs (`EduKernel` — RISC-V RV64GC)
+
+To bridge browser-based conceptual mastery with real compiler, ELF, QEMU, and GDB skills **without bloating OSSim**, OS Builder Quest (`Q1`–`Q10`) links directly to the companion repository:
+
+- **Repository:** [github.com/sivrajp/ossim-kernel-labs](https://github.com/sivrajp/ossim-kernel-labs)
+- **1-Click Cloud Environment:** [Launch in GitHub Codespaces](https://codespaces.new/sivrajp/ossim-kernel-labs) *(zero local setup; each student uses their own free Codespaces quota)*
+- **What's inside:** A real, minimal **RISC-V RV64GC** kernel (`kernel/entry.S`, `start.c`, `trapvec.S`, `trap.c`, `uart.c`, `printf.c`, `spinlock.c`, `main.c`), linker script, `Makefile` (`build`, `run`, `debug`, `objdump`, `readelf`, `grade`), 10 Quest lab guides (`labs/q01`–`labs/q10`) with real **GDB** debugging exercises, and `tests/grade.py` running inside real **QEMU (`-smp 4`)**.
+- **Grading integrity:** `q01` (boot & trap vector) compiles, boots, and passes out of the box; `q02`–`q10` intentionally start `FAIL` until the learner implements working C/Assembly that passes inside QEMU.

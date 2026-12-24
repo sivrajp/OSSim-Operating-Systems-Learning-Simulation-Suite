@@ -571,3 +571,20 @@ OSSim is developed as an interactive pedagogical simulation suite and architectu
 ---
 
 *Prepared by Sivraj P. (Author, Creator & Designer) & Antigravity (Google DeepMind).*
+
+
+---
+
+## Companion Real-Kernel Labs (`EduKernel` — RISC-V RV64GC)
+
+For hands-on practice with real `gcc`, ELF binaries, **QEMU**, and **GDB**, each Quest (`Q1`–`Q10`) in **OS Builder Quest** links directly to its matching lab in **[github.com/sivrajp/ossim-kernel-labs](https://github.com/sivrajp/ossim-kernel-labs)**:
+
+1. Click **Launch in Codespaces →** at the bottom of any Quest card (`Q1`–`Q10`).
+2. Once VS Code opens in your browser, run:
+   ```bash
+   make build              # Compile EduKernel ELF (RISC-V RV64GC)
+   make run                # Boot in real QEMU (-smp 4)
+   make debug              # Pause QEMU for GDB on :1234
+   make grade LAB=q01      # Run automated QEMU grader
+   ```
+3. Use `./scripts/ossim-lab q04` (or any `q01`–`q10`) to view that lab's target files, GDB debugging commands, and verification criteria.

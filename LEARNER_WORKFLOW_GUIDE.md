@@ -472,3 +472,14 @@ The Capstone Playground simulates the booted machine executing the learner's own
 
 ---
 *© Copyright Sivraj P. All rights reserved. Curricular foundation: 23ELC211 Operating Systems, Department of Electrical and Electronics Engineering, Amrita Vishwa Vidyapeetham.*
+
+
+---
+
+## Optional Step 9: Real-Kernel Graduation Lab (`EduKernel` on QEMU / Codespaces)
+
+After completing a Quest (`Q1`–`Q10`) in **OS Builder Quest**, click **Launch in Codespaces →** in the bottom compass bar to apply the same concept in a real **RISC-V RV64GC** kernel:
+
+1. Build & boot: `make build && make run` *(exit QEMU with `Ctrl+A`, then `X`)*.
+2. Debug with GDB: `make debug` in Terminal 1, then attach `gdb-multiarch` in Terminal 2 following the Quest lab's README (`labs/qXX-*/README.md`).
+3. Verify: `make grade LAB=qXX` (`q01` passes out of the box; `q02`–`q10` start failing until your real C/Assembly implementation passes in QEMU).

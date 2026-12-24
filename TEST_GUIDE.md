@@ -908,3 +908,13 @@ To establish a structured, defensible verification architecture, OSSim organizes
 
 *OSSim: Operating Systems Learning & Simulation Suite • Author: Sivraj P. (Author, Creator & Designer) • Verification Engineering: Antigravity (Google DeepMind)*
 
+
+
+---
+
+## Companion Real-Kernel Verification (`EduKernel` — `ossim-kernel-labs`)
+
+In addition to the browser-simulated suites above, OSSim pairs with **`ossim-kernel-labs`** ([github.com/sivrajp/ossim-kernel-labs](https://github.com/sivrajp/ossim-kernel-labs)) for real compiled-kernel testing inside **QEMU (`qemu-system-riscv64 -machine virt -smp 4`)**:
+
+- **Static Companion Integrity Suite (`tests/test_edukernel_integrity.py`):** Verifies Devcontainer JSON, `Makefile` targets (`build`, `run`, `debug`, `grade`), all 10 `labs/q01`–`q10` READMEs, `kernel/` source files, `tests/grade.py` syntax & `LAB_CHECKS`, and 1-to-1 Quest link parity in `OSBuilderQuestView.js`.
+- **Real QEMU Runtime Grader (`ossim-kernel-labs/tests/grade.py`):** Boots `build/edukernel.elf` and verifies UART runtime assertions (`q01` verified live in GitHub Codespaces; `q02`–`q10` intentionally start `FAIL` until the learner implements them).
