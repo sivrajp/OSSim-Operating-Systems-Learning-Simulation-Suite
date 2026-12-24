@@ -3,7 +3,7 @@
  * (C) Copyright Sivraj P. All rights reserved.
  */
 
-const CACHE_NAME = 'ossim-pwa-v1.3.17';
+const CACHE_NAME = 'ossim-pwa-v1.3.18';
 
 const PRECACHE_ASSETS = [
     './',
