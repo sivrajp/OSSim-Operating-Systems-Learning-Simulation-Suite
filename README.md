@@ -149,8 +149,10 @@ OSSim maintains an automated, headless browser integration test harness executin
 | **Runtime & Encoding** | Python 3.10+, `PYTHONUTF8=1`, `PYTHONIOENCODING=utf-8` |
 | **Canonical Baseline Assertions** | **18 / 18 Suites Passed (100.0% Pass Rate, 749 Atomic Assertions)** |
 | **Extended Permutation Sweep** | **810 / 810 Passed (0 Failed, 0 Skipped, 100.0% Pass Rate)** |
-| **Release Consistency Audit** | **68 / 68 Passed (0 Failed, 0 Skipped, 100.0% Pass Rate)** |
-| **Total Automated System Checks** | **878 / 878 Passed (100.0% Pass Rate)** |
+| **Release Consistency Audit** | **100 / 100 Passed (Baseline Audit; 102 / 102 in `v1.3.22`)** |
+| **Node.js Algorithmic & Audit Suites** | **29 / 29 Passed (`test_algorithms.mjs`: 19 + `test_independent_audit_regression.mjs`: 10)** |
+| **Browser E2E & Live HTTP PWA Suite** | **16 / 16 Baseline (17 / 17 in `v1.3.22` with `ossim-pwa-v1.3.22`)** |
+| **Total Automated System Checks** | **955 / 955 Passed (810 CI + 100 Consistency + 29 Node + 16 Browser/PWA)** *(author-reported from private harness `sivrajp/ossim-test-harness`, plus +62 EduKernel & +6 metadata checks in `v1.3.22`)* |
 | **Automated Cadence** | Daily Nightly Regression (00:00 UTC) & On Every Push |
 
 > **Note on Exact Test Counts:** The core release baseline comprises **749 atomic assertions** across 18 automated CI suites ($\sum_{i=1}^{6} A_i = 233$, $\sum_{i=7}^{12} A_i = 310$, $\sum_{i=13}^{18} A_i = 206 \implies 233 + 310 + 206 = 749$). Extended combinatorial sweeps in the private test harness (evaluating Suite 10 across all 4 dock application mode-switch matrices `BM_01`–`BM_86`) execute **exactly 810 atomic assertions**, all passing at 100.0% ($749 + 61 = 810$). When including the automated release consistency audit (`verify_release_consistency.py`, 100 checks), the Node.js algorithmic & independent audit regression suites (`test_algorithms.mjs`, 19 assertions + `test_independent_audit_regression.mjs`, 10 assertions = 29 checks), and the Browser E2E / Live HTTP PWA acceptance suite (`test_browser_acceptance_and_pwa.py`, 16 checks), the codebase passes **955 automated checks**.
@@ -164,10 +166,18 @@ In addition to the 18 core domain suites, the release candidate validates 7 expl
 3. **Standalone Application Launch:** Validates web app manifest standalone display mode and orientation configurations.
 4. **Offline Reload & Execution:** When network access is severed (`navigator.onLine = false` / Airplane mode), the suite reloads and renders all 8 environments entirely from Cache Storage.
 5. **Offline Environment Navigation:** Seamless offline switching across all eight environments—(1) Home Hub, (2) Playground, (3) Classroom, (4) Workshop, (5) Test Centre, (6) OS Builder Quest, (7) Capstone Studio, and (8) Capstone Playground—operates without network fetch requests.
-6. **Cache Lifecycle & Version Upgrade:** Publishing an updated cache version (`ossim-pwa-v1.3.21`) activates via `skipWaiting()` and purges obsolete versions.
+6. **Cache Lifecycle & Version Upgrade:** Publishing an updated cache version (`ossim-pwa-v1.3.22`) activates via `skipWaiting()` and purges obsolete versions.
 7. **Origin-Level Cache Namespace Isolation:** Confirms that cache deletion exclusively purges caches matching the `ossim-pwa-` prefix, safeguarding unrelated applications hosted on the same domain/origin.
 
 8. **Independent Model-Level Regression Suite (`test_independent_audit_regression.mjs`):** 10/10 targeted edge-case checks (`OS-01` through `OS-13`) verifying MMU read-only protection faults, masked IRQ retention, idle CPU wakeup, trap register restoration, MLFQ higher-queue preemption, two-step Dining Philosophers deadlock/prevention, Producer-Consumer auto-wakeup, Banker's negative request rejection, process reparenting/reaping validation, async disk-write dirty bit clearing, and 100/100 Test Centre question completeness.
+
+### 🔒 Analytics, Privacy & Offline Modes
+- **Google Analytics Disclosure:** The hosted GitHub Pages deployment includes Google Analytics 4 (`G-VQWQGPP29T`) for aggregate visit counting only. Simulation workloads, answers, and saved progress remain strictly in browser `localStorage` and are never transmitted to analytics.
+- **Three Execution / Offline Modes:**
+  1. **Local `file://` Standalone:** Opens without a web server; service workers do not register under `file://`.
+  2. **HTTPS / `localhost` Offline Cache:** After one online load, `sw.js` (`ossim-pwa-v1.3.22`) caches all 27 assets for offline reload and switching across all 8 environments.
+  3. **Installable PWA:** Supported desktop/mobile browsers over HTTPS/`localhost` can install OSSim as a standalone app.
+- **Release Traceability:** See [`RELEASE_MANIFEST.json`](RELEASE_MANIFEST.json) for version, commit SHA, release date, ZIP SHA-256, and verified suite totals.
 
 ---
 

@@ -402,7 +402,7 @@ In Peterson\'s Algorithm for two processes (P0 and P1), what happens if a progra
 In standard Peterson\'s algorithm, assigning `turn = j` is an act of politeness ("after you"): if both processes arrive simultaneously, the second process overwrites `turn` with the other\'s ID, forcing itself to wait and granting entry to the first process.
 If changed to `turn = i` ("it is MY turn"), suppose P0 sets `flag[0]=true, turn=0` and P1 sets `flag[1]=true, turn=1`. If both are true and both while conditions evaluate: P0 checks `turn == 0` (true if P0 set it last) and P1 checks `turn == 1` (true if P1 set it last). The process that wrote last sets its own condition to TRUE and blocks itself, but the other process now sees `turn != j` for its own test and enters. Exactly one process waits, so there is no deadlock.
 
-> **Correction (independent audit, Dec 2026):** the previous key (B, deadlock) was wrong. With `turn = i` and `while (flag[j] && turn == i)`, `turn` records *who must wait* instead of *who may go*. Renaming `turn' = 1 - turn` turns this code into standard Peterson's algorithm line for line, so mutual exclusion, progress and bounded waiting all still hold. An exhaustive state-space search of both versions (26 reachable states each) finds no state with both processes in the critical section and no deadlocked state. **Answer: C.** The app's built-in answer key for this question must be updated to match.
+> **Correction (independent audit, Dec 2026):** the previous key (B, deadlock) was wrong. With `turn = i` and `while (flag[j] && turn == i)`, `turn` records *who must wait* instead of *who may go*. Renaming `turn' = 1 - turn` turns this code into standard Peterson's algorithm line for line, so mutual exclusion, progress and bounded waiting all still hold. An exhaustive state-space search of both versions (26 reachable states each) finds no state with both processes in the critical section and no deadlocked state. **Answer: C.** The app's built-in answer key and misconception map were updated to match in `v1.3.21` (changelog).
 
 **Diagnostic Misconception Analysis:**
 
@@ -915,7 +915,7 @@ On a TLB Miss: Time = t_tlb + 2 * t_ram (Page Dir + Page Table) + t_ram (Actual 
 With two-level paging, a TLB miss needs two page-table reads plus the data read:
 EMAT = alpha * (t_tlb + t_ram) + (1 - alpha) * (t_tlb + 3 * t_ram) = 0.98 * 101 ns + 0.02 * 301 ns = 98.98 + 6.02 = **105.00 ns**. Without the TLB, every memory reference would take 300 ns, so the TLB makes memory access almost 3x faster.
 
-> **Correction (independent audit, Dec 2026):** the previous key (C, 102.98 ns) used a single-level miss cost (t_tlb + 2 * t_ram = 201 ns), which contradicts the two-level paging stated in the question; that formula also gives 103.00 ns, not 102.98 ns. **Answer: B (105.00 ns).** The app's built-in answer key for this question must be updated to match.
+> **Correction (independent audit, Dec 2026):** the previous key (C, 102.98 ns) used a single-level miss cost (t_tlb + 2 * t_ram = 201 ns), which contradicts the two-level paging stated in the question; that formula also gives 103.00 ns, not 102.98 ns. **Answer: B (105.00 ns).** The app's built-in answer key and misconception map were updated to match in `v1.3.21` (changelog).
 
 **Diagnostic Misconception Analysis:**
 
@@ -1970,7 +1970,7 @@ tau_1 = 0.6 * t_0 + 0.4 * tau_0 = 0.6 * 6 + 0.4 * 10 = 3.6 + 4.0 = 7.60 ms.
 tau_2 = 0.6 * t_1 + 0.4 * tau_1 = 0.6 * 12 + 0.4 * 7.60 = 7.2 + 3.04 = 10.24 ms.
 tau_3 = 0.6 * t_2 + 0.4 * tau_2 = 0.6 * 8 + 0.4 * 10.24 = 4.8 + 4.096 = **8.896 ms (8.90 ms)**.
 
-> **Correction (independent audit, Dec 2026):** the previous key was 8.74 ms, which no rounding of the intermediate values produces; none of the original options was correct. Option A is changed to 8.90 ms. The app's built-in option text and key for this question must be updated to match.
+> **Correction (independent audit, Dec 2026):** the previous key was 8.74 ms, which no rounding of the intermediate values produces; none of the original options was correct. Option A is changed to 8.90 ms. The app's built-in option text, answer key, and misconception map were updated to match in `v1.3.21` (changelog).
 
 **Diagnostic Misconception Analysis:**
 
@@ -2843,7 +2843,7 @@ From cylinder 0, the head moves outward servicing the remaining requests (11, 34
 Distance = 34 - 0 = 34 cylinders.
 Total Head Movement = 146 + 199 + 34 = **379 cylinders**.
 
-> **Correction (independent audit, Dec 2026):** the previous derivation solved a different queue (65, 67, 98, 122, 124, 183, 14, 37) with the head at 50 and keyed 382; none of the original options was correct for the queue in the question. Option A is changed to 379. For reference, the same queue gives SCAN 334, C-LOOK 319 and C-SCAN without the return jump 180. The app's built-in option text and key for this question must be updated to match.
+> **Correction (independent audit, Dec 2026):** the previous derivation solved a different queue (65, 67, 98, 122, 124, 183, 14, 37) with the head at 50 and keyed 382; none of the original options was correct for the queue in the question. Option A is changed to 379. For reference, the same queue gives SCAN 334, C-LOOK 319 and C-SCAN without the return jump 180. The app's built-in option text, answer key, and misconception map were updated to match in `v1.3.21` (changelog).
 
 **Diagnostic Misconception Analysis:**
 

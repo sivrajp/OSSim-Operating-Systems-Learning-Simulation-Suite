@@ -262,6 +262,8 @@
     <link rel="stylesheet" href="css/clean.css">
 </head>
 <body>
+    <a href="#app-viewport" class="ossim-skip-link" style="position:fixed;left:-9999px;top:0;z-index:10000;background:#1B365D;color:#FFFFFF;padding:8px 14px;font-weight:700;text-decoration:none;border-radius:0 0 6px 0;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to main content</a>
+    <div id="ossim-live-region" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"></div>
 
     <!-- Master Navigation & Control Bar -->
     <header class="app-header">
@@ -1322,6 +1324,7 @@
     <!-- Master Global Bottom Copyright Bar (Permanently visible across all views) -->
     <footer id="master-footer" class="app-global-footer">
         <span>© Copyright Sivraj P. All rights reserved.</span>
+        <span style="opacity:0.85;font-size:0.78rem;"> · Hosted site uses Google Analytics 4 (aggregate visits only; progress stays in your browser).</span>
     </footer>
 
     <!-- Master Application Entrypoint (Standalone zero-CORS bundle works offline over file:// and http://) -->

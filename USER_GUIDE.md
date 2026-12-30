@@ -37,7 +37,7 @@ Unlike conventional simulators that isolate theoretical scheduling or page repla
 3. **Tier 3 — Multi-Module Algorithmic Simulators (The Workshop):** Mathematical solvers and visualizers for all syllabus algorithms across Units 1, 2, and 3. Features selective algorithm comparison (any subset chosen via checkboxes), a millisecond-precise Gantt chart ruler marking every single millisecond ($0, 1, 2, 3, \dots, T_{max}$), and formal academic report export (`🖨️ Print / Save PDF`, `📋 Copy Summary`).
 4. **Tier 4 — Self-Assessment & Exam Challenge Mode (The Test Centre):** 100 tested and verified curricular problems across Units 1–4 matching GATE CSE and University End-Semester examination patterns, featuring real-time diagnostic cognitive misconception analysis, Struggle Index tracking, and an interactive and exportable Master Solutions Manual (`SOLUTIONS_MANUAL.md`).
 
-OSSim requires **zero external dependencies** (no Node.js, npm, Python packages, or external CDN connections required). It operates 100% offline directly in any standard modern web browser via `file:///` or HTTP.
+OSSim's simulation engine requires **zero required external dependencies** (no Node.js, npm, Python packages, or external CDN libraries needed for simulations). It runs offline directly in any modern browser via `file:///` or via PWA Cache Storage after an initial HTTPS/localhost visit. *(Note: the hosted GitHub Pages site includes Google Analytics 4 [`G-VQWQGPP29T`] strictly for aggregate visit counts; it is not required for simulation or offline operation.)*
 
 ---
 
@@ -50,7 +50,12 @@ OSSim requires **zero external dependencies** (no Node.js, npm, Python packages,
 ### Offline Standalone Access (Local Evaluation)
 - When downloaded locally or cloned from GitHub, simply double-click **`index.html`** in the `ossim_suite/` or `ossim_dist/` folder.
 - OSSim utilizes a standalone zero-CORS production bundle (`js/ossim_bundle.js`), allowing full interactive execution directly over the `file:///` protocol without any local web server or internet connection.
-- 100% self-contained: contains zero external CDN links, zero npm packages, and zero third-party telemetry.
+- Self-contained simulation runtime: zero npm packages, zero external CDN CSS/JS libraries, and locally bundled Atkinson Hyperlegible fonts.
+- **Analytics Disclosure:** The hosted GitHub Pages deployment loads Google Analytics 4 (`G-VQWQGPP29T`) to track aggregate page visits. No simulation state, code inputs, or progress exports are sent to analytics.
+- **Three Execution & Offline Modes:**
+  1. **`file://` Standalone Mode:** Double-click `index.html` locally — runs without a server, but service workers do not register under `file://`.
+  2. **HTTPS / `localhost` Offline Mode:** After one online visit over HTTPS or `localhost`, `sw.js` caches all 27 required assets for offline reload and navigation across all 8 environments.
+  3. **Installable PWA Mode:** Supported browsers on HTTPS/`localhost` can install OSSim as a standalone app running from the service-worker cache.
 
 ---
 
