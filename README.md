@@ -32,7 +32,8 @@ From observing keyboard hardware interrupts traverse CPU registers to executing 
 ### 2. The Classroom — 18 Interactive Conceptual Workbenches
 *Explore system initialization, dual-mode execution, process trees, multi-threading, and paging with live Tri-Pillar pedagogical feedback ("What / Why / Principle") and real-world analogies.*
 
-![The Classroom](figures/screenshot_03_classroom.png)
+![The Classroom — 3-Tab Concept Layout](figures/screenshot_03_classroom.png)
+*18 interactive concept workbenches organized into 3 clean tabs (`v1.3.23`): **Real-World Analogy**, **Concept Lab** (Lab steps & learning goal → Interactive Simulator → What just happened), and **Worked Example**.*
 
 ---
 

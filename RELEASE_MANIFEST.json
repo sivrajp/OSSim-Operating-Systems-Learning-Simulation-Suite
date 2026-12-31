@@ -1,8 +1,8 @@
 {
   "name": "OSSim - Operating System Learning Suite",
-  "version": "1.3.22",
-  "serviceWorkerCache": "ossim-pwa-v1.3.22",
-  "releaseDate": "2026-12-30",
+  "version": "1.3.23",
+  "serviceWorkerCache": "ossim-pwa-v1.3.23",
+  "releaseDate": "2026-12-31",
   "companionRepo": {
     "name": "ossim-kernel-labs (EduKernel RISC-V RV64GC)",
     "url": "https://github.com/sivrajp/ossim-kernel-labs",
@@ -29,7 +29,7 @@
       "baselineBrowserPwaChecks": 16,
       "documentedTotal": 955
     },
-    "v1_3_22ExecutedChecks": {
+    "v1_3_23ExecutedChecks": {
       "verify_release_consistency.py": "102/102",
       "test_browser_acceptance_and_pwa.py": "17/17",
       "test_edukernel_integrity.py": "62/62",

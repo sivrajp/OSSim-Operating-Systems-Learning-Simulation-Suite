@@ -52,6 +52,7 @@ OSSim's simulation engine requires **zero required external dependencies** (no N
 - OSSim utilizes a standalone zero-CORS production bundle (`js/ossim_bundle.js`), allowing full interactive execution directly over the `file:///` protocol without any local web server or internet connection.
 - Self-contained simulation runtime: zero npm packages, zero external CDN CSS/JS libraries, and locally bundled Atkinson Hyperlegible fonts.
 - **Analytics Disclosure:** The hosted GitHub Pages deployment loads Google Analytics 4 (`G-VQWQGPP29T`) to track aggregate page visits. No simulation state, code inputs, or progress exports are sent to analytics.
+- **Three-Tab Concept Layout (`v1.3.23`):** Each of the 18 Classroom concepts is organized into clean tabs — **Real-World Analogy** (intuition & diagram), **Concept Lab** *(default active tab: Lab steps & learning goal → Interactive Simulator → What just happened)*, and **Worked Example** *(displayed when the concept includes a numerical or trace walkthrough)*.
 - **Three Execution & Offline Modes:**
   1. **`file://` Standalone Mode:** Double-click `index.html` locally — runs without a server, but service workers do not register under `file://`.
   2. **HTTPS / `localhost` Offline Mode:** After one online visit over HTTPS or `localhost`, `sw.js` caches all 27 required assets for offline reload and navigation across all 8 environments.
