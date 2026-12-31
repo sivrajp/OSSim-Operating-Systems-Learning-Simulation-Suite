@@ -698,3 +698,11 @@ html.mobile-layout .ossim-quest .ossim-lock-note { flex: 0 0 240px; margin: 0 8p
     margin-left: 6px !important;
     white-space: nowrap !important;
 }
+
+/* Real-World Analogy SVG diagram card: preserve authored high-contrast dark palette in both themes */
+#app-viewport .analogy-svg-frame {
+    background: #0B1220 !important;
+    border: 1px solid #1E293B !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+}

@@ -307,6 +307,9 @@
             if (!changes) { changes = mapDecls(decls, hint); cache.set(key, changes); if (cache.size > 5000) cache.clear(); }
             if (changes.length) job.changes = changes;
         }
+        if (el.closest && el.closest('.analogy-svg-frame, [data-no-reskin]')) {
+            return job;
+        }
         if (el instanceof SVGElement) {
             var isText = /^(text|tspan|textPath)$/i.test(el.tagName);
             ['fill', 'stroke'].forEach(function (attr) {
@@ -363,7 +366,10 @@
         if (rootEl.nodeType !== 1 || !rootEl.isConnected) return;
         into.push(rootEl);
         var list = rootEl.querySelectorAll('[style], svg [fill], svg [stroke]');
-        for (var i = 0; i < list.length; i++) into.push(list[i]);
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].closest && list[i].closest('.analogy-svg-frame, [data-no-reskin]')) continue;
+            into.push(list[i]);
+        }
     }
 
     function sweep(rootEl) {
