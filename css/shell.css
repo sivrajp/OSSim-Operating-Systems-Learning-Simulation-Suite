@@ -628,3 +628,47 @@ html.mobile-layout .ossim-quest .guidance-callout-box { font-size: 16px !importa
 html.mobile-layout .ossim-quest .quest-track-ribbon { align-items: center !important; }
 html.mobile-layout .ossim-quest .quest-track-btn { height: auto !important; min-height: 48px !important; padding: 10px 14px !important; }
 html.mobile-layout .ossim-quest .ossim-lock-note { flex: 0 0 240px; margin: 0 8px; }
+
+/* ------------------------------------------------------------------ */
+/* Classroom 3-Tab Concept Layout (Phase 1)                            */
+/* ------------------------------------------------------------------ */
+.cls-section-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0 10px;
+    border-bottom: 1px solid var(--sh-line2);
+    margin: 2px 0 4px;
+}
+.cls-section-tab {
+    appearance: none;
+    background: var(--sh-card);
+    color: var(--sh-ink2);
+    border: 1px solid var(--sh-line2);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.cls-section-tab:hover {
+    background: var(--sh-blue-tint);
+    border-color: var(--sh-blue);
+    color: var(--sh-ink);
+}
+.cls-section-tab.active {
+    background: var(--sh-ink);
+    color: var(--sh-card);
+    border-color: var(--sh-ink);
+}
+.cls-section-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+}
+.cls-section-panel[hidden] {
+    display: none !important;
+}
