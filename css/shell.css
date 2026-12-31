@@ -672,3 +672,29 @@ html.mobile-layout .ossim-quest .ossim-lock-note { flex: 0 0 240px; margin: 0 8p
 .cls-section-panel[hidden] {
     display: none !important;
 }
+
+/* Lab steps & learning goal header badge */
+#app-viewport .guided-protocol-card > summary .cls-protocol-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+}
+#app-viewport .guided-protocol-card > summary .cls-protocol-title {
+    font-weight: 700 !important;
+    color: var(--sh-ink) !important;
+}
+#app-viewport .guided-protocol-card > summary .cls-protocol-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    color: var(--sh-blue-dark) !important;
+    background: var(--sh-blue-tint) !important;
+    border: 1px solid var(--sh-blue) !important;
+    border-radius: 999px !important;
+    padding: 3px 10px !important;
+    margin-left: 6px !important;
+    white-space: nowrap !important;
+}
