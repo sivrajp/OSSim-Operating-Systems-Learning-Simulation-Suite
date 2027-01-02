@@ -97,6 +97,15 @@
     }
 
     document.addEventListener('click', function (e) {
+        var itmBtn = e.target.closest && e.target.closest('#ossim-itm-home-btn');
+        if (itmBtn) {
+            go('workbench');
+            setTimeout(function () {
+                var nav = document.getElementById('concept-nav-inside-the-machine');
+                if (nav) nav.click();
+            }, 60);
+            return;
+        }
         var t = e.target.closest && e.target.closest('.ossim-home [data-go], .ossim-home [data-open], .ossim-breadcrumb [data-go]');
         if (!t) return;
         if (t.dataset.go) go(t.dataset.go);

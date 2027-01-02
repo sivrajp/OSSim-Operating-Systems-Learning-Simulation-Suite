@@ -148,6 +148,36 @@ The Classroom is an 18-Concept interactive laboratory mapped directly to canonic
 
 ---
 
+### Protocol 2.0A: Inside the Machine — Side-by-Side Computer + Hardware Story (Rooms 1–17)
+
+Access **Inside the Machine** from the featured **`Inside the Machine`** entry at the top of **The Classroom** (above Concept 1) or the **`Watch Inside the Machine`** link inside Home's *"Pick up where you left off"* card.
+
+| Step # & User Action | Visual & System Target | Operating Systems Concept |
+| :--- | :--- | :--- |
+| **2.0A.1:** Observe the initial **`Interactive`** mode screen. | Left panel (**`YOUR COMPUTER`**) displays **`OFF`** with a **`Power On`** button. Right panel shows cold silicon (`Standby`). All 16 moments on the **`CPU TAPE`** and bottom pill strip are locked (`0 / 6 complete`). | Reinforces that an unpowered computer contains no kernel and runs zero processes until firmware boots it. |
+| **2.0A.2:** Click **`Power On`** inside **`YOUR COMPUTER`**. | Left badge flips to amber **`BOOT`** with a live boot checklist (`POST & RAM check → Ring 0 Kernel init → Launching PID 1`) while the right stage steps **`Moment 1 → Moment 2 → Moment 3`**. Only after Moment 3 completes does the laptop flip to green **`ON`** and unlock **`Editor`** & **`Music`**. | Connects user-visible boot progress to reset vector (`0xFFFFFFF0`), UEFI bootstrap, kernel init, and `PID 1`. |
+| **2.0A.3:** On **Moment 2**, toggle **`Blueprint Lens`** (`Monolithic` vs. `Microkernel`). | Compares shared Ring 0 kernel services (fast direct calls, driver-bug blast-radius tradeoff) vs. isolated Ring 3 driver servers (restartable). | Architectural fault-containment comparison (**Room 5**). |
+| **2.0A.4:** Launch **`Editor (App A)`** OR **`Music (App B)`** independently. | Clicking **`Music`** shows amber **`Starting…`** stepping **Moments `9 → 10 → 11`** (*Batch vs. Modern → Multitasking + APIC Timer IRQ → `#PF`*). **Editor (`4–5`) and `Open "notes.txt"` (`6–8`) remain locked** until you launch Editor! | True non-linear independent gating — each action unlocks *only* its own OS mechanisms. |
+| **2.0A.5:** Click **`Editor`** (`Loading…`, `4–5`), then **`Open "notes.txt"`** (`… Opening…`, `6–8`), then **`Auto-Save & Index`** (`… Running…`, `12–15`). | Smoothly cross-fades across Stack Frames (**2**), TLB/MMU (**13**), Ring 3/0 `syscall` Gate (**3**), VFS/Inode #42 (**15**), DMA Bypass (**6 & 16**), 1:1 Threads (**8**), Pipe vs. SHM (**10**), Mutex/`CAS` (**11**), and Deadlock/Banker's (**12**). | Full end-to-end causal chain showing how Ring 0 slivers weave between user apps. |
+| **2.0A.6:** Click **`Deploy to Cloud`** (enabled after both apps complete). | Shows **Containers** (shared host kernel, namespaces + cgroups) beside **Virtual Machines** (Hypervisor VT-x/EPT + guest OS). | Cloud-scale OS isolation (**Room 17**). |
+| **2.0A.7:** Use **`CPU TAPE`**, **`Why now:`** causal bridge, and **`Deep-Dive → Room X`**. | Rewind any unlocked moment or jump directly into that Classroom room's full lab and simulator. | Links big-picture intuition to deep conceptual study. |
+| **2.0A.8:** Toggle **`Watch Story`** for hands-free playback. | Unlocks all 16 moments immediately with **`Play Story` (`0.5× / 1× / 2×`)**. Use **`Power Off`** in `Interactive` mode anytime to reset. | Ideal for lectures and quick revision. |
+
+### Protocol 2.0B: Classroom Visual Demos (`Simple View` & `Detailed View`)
+
+Every Classroom concept (1–18) includes a **`Visual Demo`** tab on a high-contrast dark cutaway stage (`data-no-reskin="true"`).
+
+| Step # & User Action | Visual & System Target | Operating Systems Concept |
+| :--- | :--- | :--- |
+| **2.0B.1:** Click **`Visual Demo`** on any Classroom concept (1–18). | Loads **`Simple View`** with **`Play Demo`**, **`Prev`**, **`Next`**, **`Replay`**, and **`Speed (0.5× / 1× / 2×)`**. | Core visual mental model before register details. |
+| **2.0B.2:** Switch to **`Detailed View`**. | Expands into granular sub-steps (`1a, 1b…`) with visual SVG overlays and the live **`LIVE SIGNALS & REGISTERS`** trace strip. | Exact kernel/hardware mechanics (`CS base+IP`, `PML4/PML5`, `SMAP`, `CR2`). |
+| **2.0B.3:** **Concept 9 (`CPU Scheduling`)** Detailed View (`1a, F1–F3, S1–S3, R1–R3, P1–P2, M1–M2`). | Shared workload `P1(0,24,Pr=3), P2(1,3,Pr=2), P3(2,3,Pr=1)` runs through Queue → Scheduler → Dispatcher → CPU with Gantt bars: **FCFS (`16.0 ms`)**, **SRTF (`2.67 ms`)**, **RR q=4 (`4.67 ms`)**, **Priority (`3.0 ms`)**, **MLFQ**. | Real OS dispatch/preemption across all 5 policies. |
+| **2.0B.4:** **Concept 12 (`Deadlocks`)** Detailed View (`B0–B4`). | Live **`ALLOCATION | MAX | NEED | STATUS`** matrix + **`Work`** vector steps through **`<P1 → P2 → P0>`** (`[3,3,2]→[5,3,2]→[8,3,4]→[8,4,4]`) plus **Unsafe Rollback** (`[0,0,0] → DENIED`). | Visual Banker's safety invariant proof. |
+| **2.0B.5:** **Concept 14 (`Virtual Memory`)** Detailed View (`F1–F2, L1–L2, O1–O2, C1–C2`). | Live **3-frame table** over `[7, 0, 1, 2, 0, 3, 0, 4]` compares **FIFO (`7F/1H`)**, **LRU (`6F/2H`)**, **OPT (`6F/2H`)**, and **Clock (`6F/2H`, `A`-bit)**. | Direct page-replacement fault comparison alongside `#PF`. |
+| **2.0B.6:** **Concept 16 (`Storage`)** Detailed View (`D1–D5, S1`). | `0–199` cylinder plot (`[98,183,37,122,14,124,65,67]`, `Head=53*`) compares **FCFS (`640`)**, **SSTF (`236`)**, **SCAN (`236`)**, **LOOK (`208 ✓`)**, **C-SCAN (`382`)**, plus **NVMe SSD/FTL**. | Disk-arm seek distance minimization vs. solid-state FTL. |
+
+---
+
 ### Protocol 2.1: Concept 1 — Computer Boot Sequence & Services
 
 | Step # & User Action | Visual & System Target | Operating Systems Concept |

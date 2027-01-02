@@ -719,7 +719,7 @@ $$\mathbf{1\text{ Master Battery}} \quad\longrightarrow\quad \mathbf{18\text{ Au
 | **Release Consistency Audit** | **100 / 100 Passed (`verify_release_consistency.py`, 100.0% Pass Rate)** |
 | **Node.js Algorithmic & Audit Regression** | **29 / 29 Passed (`test_algorithms.mjs` 19 + `test_independent_audit_regression.mjs` 10)** |
 | **Browser E2E, Learner Flow & Live HTTP PWA** | **16 / 16 Passed (`test_browser_acceptance_and_pwa.py`, 100.0% Pass Rate)** |
-| **Total Automated System Checks** | **955 / 955 Passed (810 CI + 100 Consistency + 29 Node + 16 Browser/PWA)** |
+| **Total Automated System Checks** | **1,033 / 1,033 Passed (810 CI + 100 Consistency + 29 Node + 16 Browser/PWA + 78 Visual Demo & Inside the Machine)** |
 | **Automated Execution Cadence** | Nightly Regression at 00:00 UTC & on every push to `main` |
 
 > **Provenance & CI Lineage Note:** Commit [`a7d2130`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/a7d2130) represents the formal automated continuous integration run across all 18 headless test suites (749 baseline atomic assertions + 61 extended combinatorial checks). Subsequent commits culminating in [`fcc0b65`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/fcc0b65) incorporate PWA service worker isolation hardening, responsive mobile ergonomics, empirical multi-device audit records, and terminology consistency checks validated via `verify_release_consistency.py` (100/100), `test_independent_audit_regression.mjs` (10/10), `test_algorithms.mjs` (19/19), and `test_browser_acceptance_and_pwa.py` (16/16, including end-to-end learner progress persistence, Mastery Dashboard routing, and full-pillar JSON sync).

@@ -29,11 +29,24 @@ From observing keyboard hardware interrupts traverse CPU registers to executing 
 
 ---
 
-### 2. The Classroom — 18 Interactive Conceptual Workbenches
-*Explore system initialization, dual-mode execution, process trees, multi-threading, and paging with live Tri-Pillar pedagogical feedback ("What / Why / Principle") and real-world analogies.*
+### 2. The Classroom — Inside the Machine & 18 Interactive Conceptual Workbenches
+*Explore system initialization, dual-mode execution, process trees, multi-threading, and paging with live Tri-Pillar pedagogical feedback ("What / Why / Principle"), real-world analogies, animated Visual Demos, and the interactive Inside the Machine story.*
 
 ![The Classroom — 3-Tab Concept Layout](figures/screenshot_03_classroom.png)
-*18 interactive concept workbenches organized into 3 clean tabs (`v1.3.23`): **Real-World Analogy**, **Concept Lab** (Lab steps & learning goal → Interactive Simulator → What just happened), and **Worked Example**.*
+*18 interactive concept workbenches organized into clean tabs (`v1.3.24`): **Real-World Analogy**, **Visual Demo** (`Simple View` & `Detailed View`), **Concept Lab** (Lab steps & learning goal → Interactive Simulator → What just happened), and **Worked Example**.*
+
+#### Inside the Machine — Side-by-Side Interactive Computer + Hardware View (`v1.3.24`)
+*Access from the top of **The Classroom** (or Home's "Watch Inside the Machine" link). Boot a virtual laptop on the left (`Power On → BOOT → ON`) and independently launch **Editor (App A)**, **Open "notes.txt"**, **Auto-Save & Index**, **Music (App B)**, and **Deploy to Cloud** to watch the exact OS mechanisms (**Rooms 1–17**) respond live on the right with a clickable **`CPU TAPE`** and **0 px layout shift**.*
+
+![Inside the Machine — Side-by-Side Multitasking](figures/screenshot_itm_side_by_side.png)
+
+![Inside the Machine — Synchronized Boot Screen](figures/screenshot_itm_boot_sync.png)
+
+#### Multi-Algorithm Visual Demos (`Simple View` & `Detailed View`)
+*All 18 concepts feature animated hardware cutaways with register/signal overlays — including full multi-algorithm walkthroughs for **Concept 9** (`FCFS`, `SRTF`, `RR`, `Priority`, `MLFQ`), **Concept 12** (`Banker's` safe matrix + unsafe rollback), **Concept 14** (`FIFO`, `LRU`, `OPT`, `Clock`), and **Concept 16** (`FCFS`, `SSTF`, `SCAN`, `LOOK`, `C-SCAN` + `NVMe SSD/FTL`).*
+
+![Concept 9 SRTF Visual Demo](figures/screenshot_visual_demo_c9_srtf.png)
+![Concept 14 LRU Page Replacement Visual Demo](figures/screenshot_visual_demo_c14_lru.png)
 
 ---
 
@@ -152,11 +165,12 @@ OSSim maintains an automated, headless browser integration test harness executin
 | **Extended Permutation Sweep** | **810 / 810 Passed (0 Failed, 0 Skipped, 100.0% Pass Rate)** |
 | **Release Consistency Audit** | **100 / 100 Passed (Baseline Audit; 102 / 102 in `v1.3.22`)** |
 | **Node.js Algorithmic & Audit Suites** | **29 / 29 Passed (`test_algorithms.mjs`: 19 + `test_independent_audit_regression.mjs`: 10)** |
-| **Browser E2E & Live HTTP PWA Suite** | **16 / 16 Baseline (17 / 17 in `v1.3.22` with `ossim-pwa-v1.3.23`)** |
-| **Total Automated System Checks** | **955 / 955 Passed (810 CI + 100 Consistency + 29 Node + 16 Browser/PWA)** *(author-reported from private harness `sivrajp/ossim-test-harness`, plus +62 EduKernel & +6 metadata checks in `v1.3.22`)* |
+| **Browser E2E & Live HTTP PWA Suite** | **16 / 16 Baseline (17 / 17 in `v1.3.24` with `ossim-pwa-v1.3.24`)** |
+| **Visual Demos & Inside the Machine Suite** | **78 / 78 Passed (`test_visual_demos_and_itm.py` — all 18 demos, math & gating)** |
+| **Total Automated System Checks** | **1,033 / 1,033 Passed (810 CI + 100 Consistency + 29 Node + 16 Browser/PWA + 78 Visual Demo & Inside the Machine)** *(author-reported from private harness `sivrajp/ossim-test-harness`, plus +62 EduKernel & +6 metadata checks)* |
 | **Automated Cadence** | Daily Nightly Regression (00:00 UTC) & On Every Push |
 
-> **Note on Exact Test Counts:** The core release baseline comprises **749 atomic assertions** across 18 automated CI suites ($\sum_{i=1}^{6} A_i = 233$, $\sum_{i=7}^{12} A_i = 310$, $\sum_{i=13}^{18} A_i = 206 \implies 233 + 310 + 206 = 749$). Extended combinatorial sweeps in the private test harness (evaluating Suite 10 across all 4 dock application mode-switch matrices `BM_01`–`BM_86`) execute **exactly 810 atomic assertions**, all passing at 100.0% ($749 + 61 = 810$). When including the automated release consistency audit (`verify_release_consistency.py`, 100 checks), the Node.js algorithmic & independent audit regression suites (`test_algorithms.mjs`, 19 assertions + `test_independent_audit_regression.mjs`, 10 assertions = 29 checks), and the Browser E2E / Live HTTP PWA acceptance suite (`test_browser_acceptance_and_pwa.py`, 16 checks), the codebase passes **955 automated checks**.
+> **Note on Exact Test Counts:** The core release baseline comprises **749 atomic assertions** across 18 automated CI suites ($\sum_{i=1}^{6} A_i = 233$, $\sum_{i=7}^{12} A_i = 310$, $\sum_{i=13}^{18} A_i = 206 \implies 233 + 310 + 206 = 749$). Extended combinatorial sweeps in the private test harness (evaluating Suite 10 across all 4 dock application mode-switch matrices `BM_01`–`BM_86`) execute **exactly 810 atomic assertions**, all passing at 100.0% ($749 + 61 = 810$). When including the automated release consistency audit (`verify_release_consistency.py`, 100 baseline / 102 latest checks), the Node.js algorithmic & independent audit regression suites (`test_algorithms.mjs`, 19 assertions + `test_independent_audit_regression.mjs`, 10 assertions = 29 checks), the Browser E2E / Live HTTP PWA acceptance suite (`test_browser_acceptance_and_pwa.py`, 16 baseline / 17 latest checks), and the Visual Demo & Inside the Machine suite (`test_visual_demos_and_itm.py`, 78 checks), the codebase passes **1,033 automated checks**.
 >
 > **Provenance & CI Lineage Note:** Commit [`a7d2130`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/a7d2130) represents the formal automated continuous integration run across all 18 headless test suites (749 baseline atomic assertions + 61 extended combinatorial checks). Subsequent commits culminating in [`fcc0b65`](https://github.com/sivrajp/OSSim-Operating-Systems-Learning-Simulation-Suite/commit/fcc0b65) incorporate PWA service worker isolation hardening, responsive mobile ergonomics, empirical multi-device audit records, and terminology consistency checks validated via `verify_release_consistency.py` (100/100 checks), `test_independent_audit_regression.mjs` (10/10), `test_algorithms.mjs` (19/19), and `test_browser_acceptance_and_pwa.py` (16/16).
 

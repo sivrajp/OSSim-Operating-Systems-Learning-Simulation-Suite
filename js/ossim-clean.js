@@ -171,7 +171,10 @@
     function attrs(e) {
         ['title', 'placeholder', 'aria-label', 'data-tooltip'].forEach(function (a) {
             var v = e.getAttribute && e.getAttribute(a);
-            if (v && HAS.test(v)) e.setAttribute(a, plain(v, false).trim());
+            if (v && HAS.test(v)) {
+                var nv = plain(v, false).trim();
+                if (nv !== v) e.setAttribute(a, nv);
+            }
         });
     }
     function sweep(root) {
